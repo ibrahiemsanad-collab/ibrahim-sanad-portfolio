@@ -1,0 +1,34 @@
+category,subcategory,revenue,units,share_pct
+Bikes,Road Bikes,29388853.47,39128.0,36.51
+Bikes,Mountain Bikes,26492684.37,23351.0,32.92
+Bikes,Touring Bikes,10451490.21,12584.0,12.99
+Components,Mountain Frames,4713930.23,11621.0,5.86
+Components,Road Frames,3851350.6,11753.0,4.79
+Components,Touring Frames,1642327.69,3725.0,2.04
+Components,Wheels,680831.35,5273.0,0.85
+Clothing,Jerseys,579308.71,19379.0,0.72
+Clothing,Shorts,342280.7,8948.0,0.43
+Accessories,Helmets,258712.93,13101.0,0.32
+Clothing,Vests,223801.37,6176.0,0.28
+Clothing,Gloves,208491.28,11582.0,0.26
+Components,Cranksets,203942.62,1107.0,0.25
+Clothing,Tights,203149.08,4589.0,0.25
+Accessories,Bike Racks,197736.16,2838.0,0.25
+Components,Handlebars,170591.32,3950.0,0.21
+Clothing,Bib-Shorts,167558.62,3125.0,0.21
+Components,Pedals,147483.91,3931.0,0.18
+Components,Forks,77931.69,634.0,0.1
+Components,Derailleurs,70209.5,1166.0,0.09
+Components,Brakes,66018.71,1035.0,0.08
+Accessories,Hydration Packs,65518.75,2028.0,0.08
+Components,Headsets,60942.2,1009.0,0.08
+Components,Saddles,55829.39,2145.0,0.07
+Components,Bottom Brackets,51826.37,921.0,0.06
+Clothing,Caps,31541.35,6121.0,0.04
+Clothing,Socks,24638.81,4649.0,0.03
+Accessories,Locks,16240.22,1087.0,0.02
+Accessories,Pumps,13514.69,1130.0,0.02
+Accessories,Cleaners,11188.37,2411.0,0.01
+Components,Chains,9377.71,774.0,0.01
+Accessories,Bottles and Cages,7476.6,2571.0,0.01
+Accessories,Tires and Tubes,925.21,674.0,0.0
