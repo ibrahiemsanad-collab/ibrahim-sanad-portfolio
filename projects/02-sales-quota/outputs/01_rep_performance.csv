@@ -1,0 +1,18 @@
+rep_id,rep_name,territory,territories,orders,customers,revenue,avg_order,revenue_per_customer,share_pct,cumulative_pct,revenue_rank
+276,Linda Mitchell,Southwest,1,418,69,10367007.43,24801.45,150246.48,12.88,12.9,1
+277,Jillian Carson,Central + Northeast,2,473,121,10065803.54,21280.77,83188.46,12.51,25.4,2
+275,Michael Blythe,Central + Northeast,2,450,118,9293903.0,20653.12,78761.89,11.55,36.9,3
+289,Jae Pak,Canada,1,348,62,8503338.65,24434.88,137150.62,10.56,47.5,4
+279,Tsvi Reiter,Southeast,1,429,74,7171012.75,16715.65,96905.58,8.91,56.4,5
+281,Shu Ito,Southwest,1,242,35,6427005.55,26557.87,183628.73,7.99,64.4,6
+282,José Saraiva,United Kingdom + Canada,2,271,67,5926418.36,21868.7,88454.01,7.36,71.8,7
+290,Ranjit Varkey Chudukatil,France,1,175,34,4509888.93,25770.79,132643.79,5.6,77.4,8
+283,David Campbell,Northwest,1,189,31,3729945.35,19735.16,120320.82,4.63,82.0,9
+278,Garrett Vargas,Canada,1,234,38,3609447.21,15424.99,94985.45,4.48,86.5,10
+280,Pamela Ansman-Wolfe,Northwest,1,95,29,3325102.59,35001.08,114658.71,4.13,90.6,11
+284,Tete Mensa-Annan,Northwest,1,140,30,2312545.69,16518.18,77084.86,2.87,93.5,12
+288,Rachel Valdez,Germany,1,130,32,1827066.71,14054.36,57095.83,2.27,95.8,13
+286,Lynn Tsoflias,Australia,1,109,33,1421810.92,13044.14,43085.18,1.77,97.5,14
+274,Stephen Jiang,6 territories,6,48,44,1092123.86,22752.58,24821.0,1.36,98.9,15
+287,Amy Alberts,3 territories,3,39,29,732759.18,18788.7,25267.56,0.91,99.8,16
+285,Syed Abbas,Australia,1,16,14,172524.45,10782.78,12323.18,0.21,100.0,17
