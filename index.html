@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إبراهيم سند · محلل بيانات</title>
+<script>
+(function(){var r=document.documentElement,K="ibrahim-portfolio-lang",l=null;
+try{var p=new URLSearchParams(location.search).get("lang");
+if(!p&&location.hash){var h=location.hash.replace("#","");if(h==="ar"||h==="en")p=h;}l=p;}catch(e){}
+if(!l){try{l=localStorage.getItem(K);}catch(e){}}
+if(l!=="ar"&&l!=="en")l="ar";
+r.setAttribute("data-lang",l);r.setAttribute("lang",l);r.setAttribute("dir",l==="ar"?"rtl":"ltr");})();
+</script>
+<meta name="description" content="Portfolio of Ibrahim Sanad, data analyst. End-to-end projects in SQL, Python, Excel and Power BI, built on real public datasets. عربي وإنجليزي.">
+<meta property="og:title" content="Ibrahim Sanad · Data Analyst">
+<meta property="og:description" content="End-to-end data projects: the cleaning, the SQL, the check in Excel, the dashboard.">
+<meta property="og:image" content="projects/01-online-retail/dashboard/dashboard.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b36'/%3E%3Cpath d='M8 21V11M16 21V7M24 21v-6' stroke='%239ed4c8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b3b36;
+    --ink-deep:#082d29;
+    --mint:#9ed4c8;
+    --teal:#1a7a6d;
+    --paper:#fbfaf6;
+    --card:#ffffff;
+    --text:#1b2b28;
+    --muted:#5f706c;
+    --line:#e5e3da;
+    --shadow:0 1px 2px rgba(11,59,54,.05), 0 14px 30px -20px rgba(11,59,54,.4);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--teal)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+  section.wrap{padding:76px 28px 0}
+
+  /* language visibility */
+  html[data-lang="ar"] [data-en]{display:none !important}
+  html[data-lang="en"] [data-ar]{display:none !important}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 84% -12%, rgba(30,130,116,.45), transparent 62%),
+      linear-gradient(168deg,#0d4540 0%, var(--ink) 44%, var(--ink-deep) 100%);
+    color:#fff;
+    padding:34px 0 70px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .langswitch{
+    display:flex;justify-content:flex-end;gap:6px;margin-bottom:34px;
+  }
+  .langswitch button{
+    font:inherit;font-size:.82rem;letter-spacing:.02em;
+    background:transparent;color:#b9d8d0;
+    border:1px solid rgba(158,212,200,.28);border-radius:999px;
+    padding:6px 15px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+  }
+  .langswitch button:hover{border-color:rgba(158,212,200,.55);color:#eaf5f1}
+  .langswitch button[aria-pressed="true"]{
+    background:#eaf5f1;color:var(--ink);border-color:#eaf5f1;font-weight:650;
+  }
+  .langswitch button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+  .kicker{
+    margin:0 0 24px;
+    font-size:12px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--mint);
+    font-weight:600;
+  }
+  h1{
+    margin:0;
+    font-size:clamp(2.4rem,5.4vw,3.7rem);
+    line-height:1.06;
+    letter-spacing:-.03em;
+    font-weight:680;
+  }
+  .role{
+    margin:16px 0 0;
+    font-size:1.06rem;
+    color:#d6ece5;
+  }
+  .role .ar{font-weight:600;color:var(--mint)}
+  .role .sep{color:rgba(255,255,255,.35);padding:0 9px}
+  .pitch{
+    margin:32px 0 0;
+    max-width:58ch;
+    font-size:1.18rem;
+    line-height:1.58;
+    color:#eef7f4;
+  }
+  .meta{
+    margin:34px 0 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+  }
+  .meta .pill{
+    border:1px solid rgba(158,212,200,.32);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:.82rem;
+    letter-spacing:.03em;
+    color:#cfe7e0;
+  }
+
+  /* ---------- headings ---------- */
+  h2{
+    margin:0 0 22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:.79rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--teal);
+    font-weight:700;
+  }
+  h2::before{
+    content:"";
+    width:26px;
+    height:2px;
+    background:var(--teal);
+    flex:none;
+  }
+  .lede{margin:0;max-width:66ch;font-size:1.08rem;color:#33433f}
+  .lede strong{color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card + .card{margin-top:28px}
+  .shot{
+    display:block;
+    background:#fff;
+    padding:26px 26px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  .shot img{width:100%;height:auto;border:1px solid #eeecdf;border-radius:6px}
+  .body{padding:34px 36px 34px}
+  .eyebrow{
+    margin:0 0 12px;
+    font-size:.77rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow .num{
+    color:var(--ink);background:#e6f0ec;border-radius:5px;
+    padding:2px 8px;letter-spacing:.06em;font-size:.76rem;
+  }
+  h3{
+    margin:0 0 18px;
+    font-size:clamp(1.5rem,2.6vw,1.85rem);
+    line-height:1.22;
+    letter-spacing:-.018em;
+    color:var(--ink);
+    font-weight:660;
+  }
+  .scope{margin:-8px 0 16px;font-size:.82rem;color:#8b9995;letter-spacing:.01em}
+  .cols{display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:start}
+  .q{margin:0 0 16px;color:#4a5c58;font-size:1rem;max-width:60ch}
+  .q b{color:#2c3d39;font-weight:650}
+  .finding{margin:0;font-size:1.02rem;color:#25342f;max-width:60ch}
+  .finding strong{color:var(--ink);font-weight:700}
+  .side-label{
+    margin:0 0 10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:#8b9995;font-weight:700;
+  }
+  .stats{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;
+  }
+  .stats li{display:flex;flex-direction:column;gap:1px;padding-inline-start:12px;border-inline-start:2px solid #dcebe6}
+  .stats b{font-size:1.14rem;color:var(--ink);letter-spacing:-.015em;font-weight:700;line-height:1.3;direction:ltr;text-align:start}
+  .stats span{font-size:.74rem;color:var(--muted);letter-spacing:.02em}
+  .foot{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;
+  }
+  .tools{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
+  .tools li{
+    font-size:.76rem;letter-spacing:.04em;color:#2f4a45;
+    background:#eef4f1;border:1px solid #dde8e3;border-radius:5px;
+    padding:3px 9px;font-weight:600;
+  }
+  .files{
+    margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.73rem;color:var(--muted);line-height:1.9;
+    direction:ltr;text-align:left;
+  }
+  html[data-lang="ar"] .files{text-align:right}
+  .files code{display:inline-block;background:#f4f4ef;border-radius:4px;padding:2px 5px;margin:2px 2px 2px 0;color:#4a5c58}
+
+  .slot-row{
+    margin-top:28px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;
+    background:#fff;border:1px dashed #cfd6d1;border-radius:14px;
+    padding:20px 26px;
+  }
+  .slot-row .eyebrow{margin:0;color:#8b9995}
+  .slot-row h3{font-size:1rem;margin:0;font-weight:600;color:#2b3a37}
+  .slot-row p{margin:0;font-size:.9rem;color:#5f706c;flex:1 1 260px;min-width:0}
+  .slot-row p code{background:#f4f4ef;border-radius:4px;padding:1px 5px;font-size:.86em;direction:ltr;display:inline-block}
+  .slot-row .slot-foot{
+    flex:none;margin-inline-start:auto;padding:0;border:0;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#96a29e;font-weight:700;
+  }
+  .slot-foot .dot{color:var(--teal);margin-inline-end:6px}
+
+  /* ---------- how to read ---------- */
+  .steps{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;
+    counter-reset:s;
+  }
+  .steps li{counter-increment:s;position:relative;padding-top:36px;font-size:.93rem;color:#4a5c58}
+  .steps li::before{
+    content:counter(s,decimal-leading-zero);
+    position:absolute;top:0;inset-inline-start:0;
+    font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.1em;
+  }
+  .steps li::after{
+    content:"";position:absolute;top:10px;inset-inline-start:24px;inset-inline-end:0;height:1px;background:var(--line);
+  }
+  .steps b{display:block;color:var(--ink);font-size:.98rem;margin-bottom:4px;font-weight:650}
+
+  /* ---------- tools table ---------- */
+  .stack{width:100%;border-collapse:collapse;font-size:.95rem}
+  .stack th,.stack td{text-align:start;padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .stack tr:first-child th,.stack tr:first-child td{border-top:1px solid var(--line)}
+  .stack th{width:150px;color:var(--ink);font-weight:650;padding-inline-end:16px}
+  .stack td{color:#41524e}
+  .stack code{background:#f4f4ef;border-radius:4px;padding:1px 5px;font-size:.88em;direction:ltr;display:inline-block}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:84px;
+    background:var(--ink);
+    color:#c7e0d9;
+    padding:46px 0 54px;
+    font-size:.9rem;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px 34px;justify-content:space-between;align-items:baseline}
+  footer b{color:#fff;font-weight:650}
+  footer .fine{color:#8fb5ac;font-size:.82rem}
+  footer .ar{color:var(--mint)}
+
+  /* ---------- Arabic typography ---------- */
+  html[data-lang="ar"] body{line-height:1.9}
+  html[data-lang="ar"] h1{font-size:clamp(2.2rem,5vw,3.3rem);letter-spacing:0;line-height:1.25}
+  html[data-lang="ar"] h2,
+  html[data-lang="ar"] .kicker,
+  html[data-lang="ar"] .eyebrow,
+  html[data-lang="ar"] .side-label,
+  html[data-lang="ar"] .slot-row .slot-foot{letter-spacing:0;text-transform:none}
+  html[data-lang="ar"] h2{font-size:.92rem}
+  html[data-lang="ar"] h3{letter-spacing:0;line-height:1.4;font-weight:700}
+  html[data-lang="ar"] .pitch{line-height:1.85}
+  html[data-lang="ar"] .finding{line-height:1.95}
+  html[data-lang="ar"] .q{line-height:1.9}
+  html[data-lang="ar"] .steps b{line-height:1.5}
+  html[data-lang="ar"] .stats b{text-align:right}
+  .deep{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+  .deep summary{cursor:pointer;display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:.92rem;list-style:none;padding:4px 0}
+  .deep summary::-webkit-details-marker{display:none}
+  .deep summary::after{content:"+";flex:none;width:20px;height:20px;line-height:18px;text-align:center;border:1px solid #cfd6d1;border-radius:50%;color:var(--teal);font-weight:600;font-size:1rem}
+  .deep[open] summary::after{content:"\2212"}
+  .deep-body{padding-top:2px;max-width:72ch}
+  .deep h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;color:var(--teal);margin:22px 0 6px;font-weight:700}
+  html[data-lang="ar"] .deep h4{text-transform:none;letter-spacing:0;font-size:.95rem;margin:24px 0 6px}
+  .deep p{margin:0 0 10px}
+  .deep ol,.deep ul{margin:0 0 10px;padding-inline-start:1.3em}
+  .deep li{margin:0 0 7px}
+  .deep li .f{display:block;font-weight:600;color:var(--text)}
+  .deep li .m{display:block;color:var(--muted);font-size:.94em;margin-top:2px}
+  html[data-lang="ar"] .deep p,html[data-lang="ar"] .deep li{line-height:1.95}
+
+
+  @media (max-width:880px){
+    .cols{grid-template-columns:1fr;gap:28px}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .hero{padding:24px 0 48px}
+    .wrap{padding:0 18px}
+    section.wrap{padding:52px 18px 0}
+    .body{padding:26px 22px 28px}
+    .shot{padding:14px 14px 12px}
+    .steps{grid-template-columns:1fr}
+    .stack th{width:104px;font-size:.85rem}
+    footer{margin-top:60px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="langswitch" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang-btn="ar" aria-pressed="true">العربية</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+    </div>
+
+    <p class="kicker"><span data-ar>بورتفوليو بيانات</span><span data-en>Data portfolio</span></p>
+
+    <h1><span data-ar>إبراهيم سند</span><span data-en>Ibrahim Sanad</span></h1>
+
+    <p class="role"><span class="ar" lang="ar">محلل بيانات</span><span class="sep">·</span><span>Data Analyst</span></p>
+
+    <p class="pitch" data-ar>باخد ملف معاملات ملخبط وأحوّله لداشبورد حد يقدر ياخد عليه قرار. كل مشروع هنا شغال من الأول للآخر: التنضيف، والـSQL، والمراجعة في Excel، والداشبورد.</p>
+    <p class="pitch" data-en>I take a messy transaction file and turn it into a dashboard someone can act on. Every project below runs end to end: the cleaning, the SQL, the check in Excel, the dashboard.</p>
+
+    <div class="meta">
+      <span class="pill" data-ar>مصر</span><span class="pill" data-en>Egypt</span>
+      <span class="pill" data-ar>عربي وإنجليزي</span><span class="pill" data-en>Arabic &amp; English</span>
+      <span class="pill">SQL · Python · Excel · Power BI</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap" id="what">
+    <h2><span data-ar>الصفحة دي إيه</span><span data-en>What this is</span></h2>
+    <p class="lede" data-ar>مشاريع شغلتها بنفسي على داتاسيتس عامة، عشان أعمل شغل المحلل البياني في فريق تجاري مش أوصفه. <strong>مفيش داتا عملاء ومفيش أرقام على الله:</strong> كل رقم في الصفحة دي طالع من الكود اللي في الريبو، وملف الـCSV اللي جاي منه موجود جنبه.</p>
+    <p class="lede" data-en>Self-directed projects on public datasets, built to do the work a data analyst does in a commercial team rather than describe it. <strong>No client data and no invented numbers:</strong> every figure on this page is produced by the code in this repository, and the CSV each one comes from is committed beside it.</p>
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2><span data-ar>المشاريع</span><span data-en>Projects</span></h2>
+
+    <article class="card">
+      <a class="shot" href="projects/01-online-retail/dashboard/dashboard.png" aria-label="Open the full-size dashboard image">
+        <img src="projects/01-online-retail/dashboard/dashboard.png" alt="Dashboard: five KPI cards, revenue by month for 2010 and 2011, top countries by revenue, and the last eight months with the change on the previous month.">
+      </a>
+      <div class="body">
+        <p class="eyebrow"><span class="num">01</span><span data-ar>تجزئة أونلاين · الإيراد</span><span data-en>Online retail · revenue</span></p>
+        <h3 data-ar>الإيراد بييجي منين فعلاً</h3>
+        <h3 data-en>Where the revenue actually comes from</h3>
+        <p class="scope" data-ar>1,067,371 سطر معاملات · من 1 ديسمبر 2009 لـ 9 ديسمبر 2011 · Online Retail II من UCI</p>
+        <p class="scope" data-en>1,067,371 transaction lines · 1 December 2009 to 9 December 2011 · Online Retail II, UCI</p>
+        <div class="cols">
+          <div>
+            <p class="q" data-ar><b>السؤال:</b> الإيراد بيتحرك شهر بشهر إزاي، وكل شهر مقارنة باللي قبله، وأنهي أسواق هي اللي شايلة البيزنس؟</p>
+            <p class="q" data-en><b>The question:</b> how did revenue move month by month, how does each month compare with the one before it, and which markets carry the business?</p>
+
+            <p class="finding" data-ar>الإيراد موسمي ومش بيكبر: نوفمبر أعلى شهر في السنتين، £1.51M في 2011 بزيادة 30.7% عن أكتوبر. لكن في المقارنة العادلة من 1 يناير لـ 9 ديسمبر، 2011 طلعت أقل من 2010 بـ<strong>0.8%</strong>. وكمان <strong>85.2%</strong> من الإيراد في بلد واحدة، وأعلى خمس بلاد 94.8%.</p>
+            <p class="finding" data-en>Revenue is seasonal, not growing. November is the peak in both years (£1.51M in 2011, up 30.7% on October), but comparing 1 January to 9 December, 2011 came in <strong>0.8% below</strong> 2010. And <strong>85.2%</strong> of revenue sits in one country, with the top five at 94.8%.</p>
+          </div>
+          <div>
+            <p class="side-label"><span data-ar>الأرقام</span><span data-en>The numbers</span></p>
+            <ul class="stats">
+              <li><b>£20.97M</b><span data-ar>إيراد سنتين</span><span data-en>revenue, two years</span></li>
+              <li><b>40,077</b><span data-ar>فاتورة</span><span data-en>invoices</span></li>
+              <li><b>5,878</b><span data-ar>عميل</span><span data-en>customers</span></li>
+              <li><b>−0.8%</b><span data-ar>مقارنة عادلة</span><span data-en>like for like</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot">
+          <ul class="tools"><li>SQL</li><li>Python</li><li>Excel</li><li>Power BI</li><li>DuckDB</li></ul>
+          <p class="files" dir="ltr">projects/01-online-retail/ <code>sql/</code> <code>python/</code> <code>excel/</code> <code>charts/</code> <code>dashboard/</code> <code>outputs/</code></p>
+        </div>
+
+        <details class="deep">
+          <summary><span data-ar>التفاصيل: الشرح كامل</span><span data-en>Details: the full write-up</span></summary>
+  <div class="deep-body" data-ar>
+    <h4>1. في فقرة واحدة</h4>
+    <p>المشروع ده بياخد ملف معاملات كامل لمتجر هدايا أونلاين في بريطانيا: 1,067,371 سطر على سنتين.</p>
+    <p>اللي طلع إن الإيراد موسمي ومش بينمو. بيطلع من سبتمبر لنوفمبر في السنتين، ونوفمبر أعلى شهر في الداتا كلها.</p>
+    <p>ولما قارنت السنة بالسنة على نفس المدة، 2011 طلعت أقل من 2010 بـ0.8%. وكمان 85.2% من الإيراد جاي من بلد واحدة.</p>
+    <h4>2. السؤال</h4>
+    <p>القرار اللي ورا المشروع: الشركة بتخطط شغل السنة على متوسط شهري ثابت. هل ده صح؟</p>
+    <p>هل الإيراد بيزيد أصلًا؟ وأنهي أسواق هي اللي شايلة البيزنس؟</p>
+    <h4>3. الداتا</h4>
+    <p>Online Retail II من UCI Machine Learning Repository: كل فاتورة لمتجر هدايا أونلاين مسجل في بريطانيا، من 1 ديسمبر 2009 لـ9 ديسمبر 2011.</p>
+    <p>1,067,371 سطر في شيتين، ورخصة CC BY 4.0. الأعمدة: رقم الفاتورة، كود الصنف، الوصف، الكمية، تاريخ الفاتورة، سعر الوحدة، كود العميل، البلد.</p>
+    <ul>
+      <li>الإلغاءات متسجلة كفواتير عادية بأرقام بادئة بحرف C، ومش مفصولة عن البيع: 19,494 سطر.</li>
+      <li>أسطر بكمية صفر أو أقل: تسويات مخزون وشطب.</li>
+      <li>أسطر بسعر صفر: هدايا وتالف.</li>
+      <li>15.4% من إيراد البيع مش عليه كود عميل، وده 236,121 سطر، فمينفعش ينسب لعميل.</li>
+      <li>ديسمبر 2011 فيه 9 أيام بس، ومينفعش يتقارن بشهر كامل.</li>
+    </ul>
+    <h4>4. اللي عملته</h4>
+    <ol>
+      <li>نزّلت الملف من UCI وضمّيت الشيتين في جدول واحد.</li>
+      <li>شلت فواتير الإلغاء: 19,494 سطر.</li>
+      <li>شلت الأسطر اللي كميتها صفر أو أقل، والأسطر اللي سعرها صفر.</li>
+      <li>سبت الأسطر اللي من غير كود عميل في جدول البيع وعلّمت عليها، وشلتها من أي حساب على مستوى العميل.</li>
+      <li>حمّلت الناتج في DuckDB: 1,041,670 سطر بيع صافي.</li>
+      <li>كتبت خمس كويريز: إيراد شهري مع التغيير عن الشهر اللي قبله، توزيع البلاد، مؤشرات عامة، مقارنة سنة بسنة على نفس المدة، ونسبة الإلغاء.</li>
+      <li>بنيت نفس الملخص في إكسل بمعادلات حية، وراجعته.</li>
+      <li>طلعت الشارتات والداشبورد من نفس الناتج.</li>
+    </ol>
+    <h4>5. اللي طلع</h4>
+    <ol class="findings">
+      <li><span class="f">نوفمبر أعلى شهر في السنتين: £1,509,496 في 2011، بزيادة 30.7% عن أكتوبر.</span><span class="m">الشغل بيتركز في آخر الخريف، مش موزع على السنة.</span></li>
+      <li><span class="f">من سبتمبر لنوفمبر الإيراد بيطلع +59% في 2010 و+43% في 2011.</span><span class="m">نفس المنحنى بيتكرر في السنتين، يعني ده موسم مش صدفة.</span></li>
+      <li><span class="f">المقارنة العادلة من 1 يناير لـ9 ديسمبر: £9,919,059 في 2010 مقابل £9,842,956 في 2011، يعني 0.8% أقل من 2010.</span><span class="m">مفيش نمو. اللي بيتغير هو شكل السنة مش حجمها.</span></li>
+      <li><span class="f">المملكة المتحدة 85.21% من الإيراد، وأعلى خمس بلاد 94.8%.</span><span class="m">البيزنس معتمد على سوق واحدة، وأي هزة فيها بتبان في الرقم كله.</span></li>
+      <li><span class="f">سوق التصدير مش سوق: أيرلندا فيها 5 عملاء بـ£664,432، يعني £132,886 للعميل، مقابل £3,340 للعميل في بريطانيا.</span><span class="m">الخمسة دول حسابات wholesale، فالتعامل معاهم إدارة حسابات مش تسويق.</span></li>
+      <li><span class="f">الإلغاءات 7.33% من إجمالي قيمة المبيعات، وبتقفز لـ19.0% في يناير 2011 و32.11% في ديسمبر 2011.</span><span class="m">الإلغاء بيتكدس بعد الموسم، ولازم يتابع كمؤشر لوحده.</span></li>
+      <li><span class="f">أعلى 10 عملاء = 15.9% من الإيراد، وأعلى 100 = 37.5%.</span><span class="m">خسارة عميل wholesale واحد في أيرلندا بتكلف أكتر من خسارة حوالي أربعين عميل تجزئة في بريطانيا.</span></li>
+    </ol>
+    <h4>6. الحدود</h4>
+    <ul>
+      <li>متجر واحد، سنتين، بالجنيه الإسترليني. مفيش تعميم على بيزنس تاني من غير ما يتشغل عليه من جديد.</li>
+      <li>15.4% من إيراد البيع مش منسوب لعميل، فالتركيز محسوب على 84.6% المعروفة بس.</li>
+      <li>ديسمبر 2011 تسع أيام، فمستبعد من مقارنة السنة بالسنة، ومكتوب جنبه فين ما يظهر.</li>
+      <li>أكواد الأصناف فيها حاجات مش منتجات، زي الشحن والخصومات والتسويات. محسوبة لأنها جزء من الإيراد، بس مش منتجات.</li>
+      <li>مفيش بيانات تكلفة، فالتحليل إيراد وميكس، مش ربحية.</li>
+    </ul>
+    <h4>7. الخطوة الجاية</h4>
+    <ul>
+      <li>التخطيط على منحنى الموسم مش على متوسط شهري: المخزون والعمالة والحملات تتبع سبتمبر ونوفمبر.</li>
+      <li>التعامل مع التصدير كإدارة حسابات بأسماء، مش كتسويق.</li>
+      <li>خط شهري للإلغاءات يبقى مؤشر لوحده، بدل ما يتخبى جوه صافي الإيراد.</li>
+    </ul>
+  </div>
+  <div class="deep-body" data-en>
+    <h4>1. In one paragraph</h4>
+    <p>This project takes the whole transaction file of a UK online giftware retailer: 1,067,371 lines over two years.</p>
+    <p>The revenue turned out to be seasonal, not growing. It climbs from September to a November peak in both years, and November is the biggest month in the data.</p>
+    <p>Compared like for like, 2011 came in 0.8% below 2010. And 85.2% of the revenue comes from one country.</p>
+    <h4>2. The question</h4>
+    <p>The decision behind it: the business plans the year on a flat monthly average. Is that right?</p>
+    <p>Is the revenue growing at all, and which markets carry it?</p>
+    <h4>3. The data</h4>
+    <p>Online Retail II, UCI Machine Learning Repository: every invoice of a UK-registered online giftware retailer, 1 December 2009 to 9 December 2011.</p>
+    <p>1,067,371 lines across two sheets, CC BY 4.0. Columns: invoice, stock code, description, quantity, invoice date, unit price, customer ID, country.</p>
+    <ul>
+      <li>Cancellations sit in the same file as ordinary invoices, marked only by an invoice number starting with C: 19,494 lines.</li>
+      <li>Lines with a quantity of zero or below: stock adjustments and write-offs.</li>
+      <li>Lines with a price of zero: giveaways and damages.</li>
+      <li>15.4% of sale revenue has no customer ID attached, 236,121 lines, so it cannot be attributed to anyone.</li>
+      <li>December 2011 holds nine days only, so it cannot be compared with a full month.</li>
+    </ul>
+    <h4>4. What I did</h4>
+    <ol>
+      <li>Downloaded the file from UCI and stacked the two sheets into one table.</li>
+      <li>Dropped the cancellation invoices: 19,494 lines.</li>
+      <li>Dropped lines with a quantity of zero or below, and lines with a price of zero.</li>
+      <li>Kept the lines with no customer ID in the sales table, flagged them, and left them out of anything customer-level.</li>
+      <li>Loaded the result into DuckDB: 1,041,670 clean sale lines.</li>
+      <li>Wrote five queries: monthly revenue with the change on the previous month, country share, headline KPIs, a like-for-like year-on-year comparison, and cancellation rate by month.</li>
+      <li>Rebuilt the same summary in Excel with live formulas, and checked it.</li>
+      <li>Rendered the charts and the dashboard from the same query outputs.</li>
+    </ol>
+    <h4>5. What it found</h4>
+    <ol class="findings">
+      <li><span class="f">November is the peak in both years: £1,509,496 in 2011, up 30.7% on October.</span><span class="m">The work concentrates in late autumn instead of spreading across the year.</span></li>
+      <li><span class="f">September to November lifts revenue by 59% in 2010 and 43% in 2011.</span><span class="m">The same curve repeats in both years, so it is a season, not a fluke.</span></li>
+      <li><span class="f">Like for like, 1 January to 9 December: £9,919,059 in 2010 against £9,842,956 in 2011, which is −0.8%.</span><span class="m">There is no growth. What changes is the shape of the year, not its size.</span></li>
+      <li><span class="f">The UK is 85.21% of revenue and the top five countries are 94.8%.</span><span class="m">The business rests on one market, so a shock there shows in the whole number.</span></li>
+      <li><span class="f">The export book is not a market: five customers in Ireland carry £664,432, about £132,886 each, against £3,340 per UK customer.</span><span class="m">Those five are wholesale accounts, so the work is account management, not marketing.</span></li>
+      <li><span class="f">Cancellations are 7.33% of gross sales value, spiking to 19.0% in January 2011 and 32.11% in December 2011.</span><span class="m">Cancellations pile up after the peak, so they deserve their own monthly line.</span></li>
+      <li><span class="f">The top 10 customers hold 15.9% of revenue and the top 100 hold 37.5%.</span><span class="m">Losing one Irish wholesale account costs more than losing about forty UK retail customers.</span></li>
+    </ol>
+    <h4>6. What it does not tell you</h4>
+    <ul>
+      <li>One retailer, two years, GBP. Nothing here generalises to another business without re-running it.</li>
+      <li>15.4% of sale revenue has no customer, so concentration is measured on the identified 84.6% only.</li>
+      <li>December 2011 covers nine days, so it is excluded from the year-on-year comparison and flagged wherever it appears.</li>
+      <li>Stock codes include non-products such as postage, discounts and adjustments. They stay because they are part of revenue, but they are not products.</li>
+      <li>No cost data, so this is revenue and mix, not profitability.</li>
+    </ul>
+    <h4>7. What I would do next</h4>
+    <ul>
+      <li>Plan to the season, not to a monthly average: stock, staffing and campaign spend follow the September to November ramp.</li>
+      <li>Run the export book as named account management rather than marketing.</li>
+      <li>Track cancellations monthly as their own measure instead of burying them in net revenue.</li>
+    </ul>
+  </div>
+        </details>
+
+
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="projects/02-sales-quota/dashboard/dashboard.png" aria-label="Open the full-size dashboard image">
+        <img src="projects/02-sales-quota/dashboard/dashboard.png" alt="Dashboard: five KPI cards for AdventureWorks sales, revenue by rep, revenue against quota by quarter, and a table of the top eight reps with territory, share, average order, attainment and quarters at quota.">
+      </a>
+      <div class="body">
+        <p class="eyebrow"><span class="num">02</span><span data-ar>AdventureWorks · كوتة المبيعات</span><span data-en>AdventureWorks · sales quota</span></p>
+        <h3 data-ar>النقص في الموسم مش في المندوب</h3>
+        <h3 data-en>The shortfall is the season, not the rep</h3>
+        <p class="scope" data-ar>3,806 أوردر reseller · من 31 مايو 2011 لـ 1 مايو 2014 · الأوردرات الأونلاين مستبعدة لأنها من غير مندوب</p>
+        <p class="scope" data-en>3,806 reseller orders · 31 May 2011 to 1 May 2014 · online orders excluded, they carry no rep</p>
+        <div class="cols">
+          <div>
+            <p class="q" data-ar><b>السؤال:</b> مين بيوصل للكوتة، وإيه اللي بيفرق بين اللي بيوصلوا واللي لأ؟</p>
+            <p class="q" data-en><b>The question:</b> who is hitting quota, and what separates the reps who do?</p>
+
+            <p class="finding" data-ar>الفريق كله بيحقق <strong>82.6%</strong> من الكوتة، و<strong>32%</strong> بس من أرباع المندوبين وصلت للكوتة، بس المشكلة مش في مندوب واحد. نفس الـ17 مندوب بيعملوا <strong>106.7%</strong> من الكوتة في أرباع الخريف و<strong>60.2%</strong> في أرباع الربيع. والتحقيق بيغطي على حجم الشغل: إيراد المندوب من $172,524 لـ $10.4M، فرق ستين مرة، والتحقيق بيضغط ده كله بين 74% و94%، لأن كل كوتة متحسبة على شغل صاحبها.</p>
+            <p class="finding" data-en>Team attainment is <strong>82.6%</strong> and only <strong>32%</strong> of rep-quarters reach quota, but the gap is not one person. The same 17 reps run at <strong>106.7%</strong> of quota in autumn quarters and <strong>60.2%</strong> in spring ones. Attainment also hides the size of the book: revenue per rep runs from $172,524 to $10.4M, a sixty-fold spread, and attainment compresses all of it into 74% to 94%, because each quota is set against that rep's own book.</p>
+          </div>
+          <div>
+            <p class="side-label"><span data-ar>الأرقام</span><span data-en>The numbers</span></p>
+            <ul class="stats">
+              <li><b>$80.49M</b><span data-ar>إيراد المندوبين، 3 سنين</span><span data-en>rep revenue, 3 years</span></li>
+              <li><b>17</b><span data-ar>مندوب</span><span data-en>reps</span></li>
+              <li><b>82.6%</b><span data-ar>تحقيق الفريق</span><span data-en>team attainment</span></li>
+              <li><b>32%</b><span data-ar>أرباع عند الكوتة</span><span data-en>rep-quarters at quota</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot">
+          <ul class="tools"><li>SQL</li><li>Python</li><li>Excel</li><li>Power BI</li><li>DuckDB</li></ul>
+          <p class="files" dir="ltr">projects/02-sales-quota/ <code>sql/</code> <code>python/</code> <code>excel/</code> <code>charts/</code> <code>dashboard/</code> <code>outputs/</code></p>
+        </div>
+
+        <details class="deep">
+          <summary><span data-ar>التفاصيل: الشرح كامل</span><span data-en>Details: the full write-up</span></summary>
+  <div class="deep-body" data-ar>
+    <h4>1. في فقرة واحدة</h4>
+    <p>المشروع ده بياخد قاعدة مبيعات AdventureWorks، الشركة الوهمية اللي مايكروسوفت بتنشرها كداتا تجريبية، ويحسب كل مندوب مبيعات على الكوتة اللي اتحددت له.</p>
+    <p>الفريق كله بيحقق 82.6% من الكوتة، و31.5% بس من أرباع المندوبين وصلت.</p>
+    <p>اللي طلع إن المشكلة مش في مندوب واحد: نفس الـ17 مندوب بيعملوا 106.7% في أرباع الخريف و60.2% في أرباع الربيع، والكوتة ثابتة على كل الأرباع.</p>
+    <h4>2. السؤال</h4>
+    <p>القرار اللي ورا المشروع: مدير مبيعات عايز يعرف هل المشكلة في ناس معينة، ولا في طريقة وضع الكوتة، ولا في شكل السنة.</p>
+    <p>مين محتاج تدخل، ومين ماخد كوتة مش عادلة؟</p>
+    <h4>3. الداتا</h4>
+    <p>AdventureWorks OLTP، قاعدة مايكروسوفت التجريبية، عن طريق تصدير CSV من olafusimichael/AdventureWorksCSV برخصة MIT.</p>
+    <p>31,465 أوردر و121,317 سطر، من 31 مايو 2011 لـ1 مايو 2014، بالدولار. ربطت الأوردرات بالمندوب، وتاريخ الكوتة، والتيريتوري وتاريخه، والعميل، والصنف.</p>
+    <ul>
+      <li>أغلب الأوردرات مش عليها مندوب: 3,806 أوردر بس من 31,465 هي اللي عليها مندوب، والباقي أوردرات أونلاين مينفعش تنسب لحد.</li>
+      <li>تواريخ الكوتة أرباع مش مضبوطة، زي 2012-05-30 و2014-03-01، فمينفعش تفترض إنها أرباع تقويم.</li>
+      <li>الكوتة اتعدلت أثناء الفترة، وبعضها اتصغر لآلاف قليلة، فالنسبة بتطلع رقم ملهوش معنى، وربع واحد طلع 9,800%.</li>
+      <li>بعض المندوبين تاريخ كوتتهم قصير: 7 مندوبين عندهم من 3 لـ7 أرباع بس.</li>
+    </ul>
+    <h4>4. اللي عملته</h4>
+    <ol>
+      <li>نزّلت الـCSV من الريبو المذكور وحمّلتها في DuckDB.</li>
+      <li>ربطت الجداول: هيدر الأوردر وسطوره، المندوب، تاريخ الكوتة، التيريتوري وتاريخه، العميل والمتجر، الموظف، وتصنيف المنتج.</li>
+      <li>قررت إن البيع هو الأوردر اللي عليه مندوب: 3,806 أوردر بإيراد $80,487,704.18 من $109,846,381.40 إجمالي.</li>
+      <li>حسبت الإيراد على SubTotal من غير ضرائب وشحن، وراجعته على مجموع LineTotal وطلع نفس الرقم.</li>
+      <li>عرّفت فترة الكوتة من تواريخ كوتة المندوب نفسه، من 80 لـ100 يوم، وشلت أول فترة لأنها بتبدأ من غير بداية معروفة: 146 ربع مندوب لـ17 مندوب.</li>
+      <li>خدت التيريتوري من تاريخ التيريتوري في يوم الأوردر، لأن مندوبين غيّروا تيريتوري في النص.</li>
+      <li>حسبت التحقيق لكل ربع مندوب، وبعدين جمعت نفس الأرباع بالموسم اللي بتنتهي فيه.</li>
+      <li>استخدمت الوسيط مش المتوسط في النسب، لأن الكوتة المعدلة بتلخبط المتوسط.</li>
+      <li>طلعت الشارتات والداشبورد من نفس الناتج.</li>
+    </ol>
+    <h4>5. اللي طلع</h4>
+    <ol class="findings">
+      <li><span class="f">الفريق بيحقق 82.6% من الكوتة: $72.30M مقابل $87.59M كوتة.</span><span class="m">الفريق كله قصير، مش مندوب واحد.</span></li>
+      <li><span class="f">46 من 146 ربع مندوب، يعني 31.5%، وصلوا الكوتة، ووسيط الربع 87.2%.</span><span class="m">أغلب المندوبين بيقصروا في أغلب الأوقات.</span></li>
+      <li><span class="f">أرباع الخريف 106.7% و26 ربع وصل الكوتة، وأرباع الربيع 60.2% وربع واحد بس وصل.</span><span class="m">المشكلة موسمية، والكوتة الثابتة هي اللي بتخلي تلات أرباع من السنة ناقصة.</span></li>
+      <li><span class="f">إيراد المندوب من $172,524 بتاع Syed Abbas بـ16 أوردر، لـ$10,367,007 بتاع Linda Mitchell بـ418 أوردر، فرق 60 مرة.</span><span class="m">فرق حجم الكتاب بين مندوب ومندوب ضخم.</span></li>
+      <li><span class="f">التحقيق كله بين 74% و94% رغم فرق الستين مرة، لأن كل كوتة متحسبة على كتاب صاحبها.</span><span class="m">التحقيق لوحده بيخفي الفرق، فلازم يتقري مع الإيراد.</span></li>
+      <li><span class="f">أعلى تحقيق في الجدول 207% لمندوب كوتته $73,000 وإيراده $151,257.</span><span class="m">أصغر كتاب بيطلع أعلى نسبة، فالترتيب بالنسبة لوحده بيظلم الكبار.</span></li>
+      <li><span class="f">أعلى 3 مندوبين = 36.9% من الإيراد، وأعلى 5 = 56.4%.</span><span class="m">الإيراد معتمد على كام اسم.</span></li>
+      <li><span class="f">الدراجات 82.4% من اللي بيتبيع.</span><span class="m">لو خط دراجات واحد اتحرك، الرقم كله بيتحرك معاه.</span></li>
+    </ol>
+    <h4>6. الحدود</h4>
+    <ul>
+      <li>شركة وهمية واحدة، تلات سنين، بالدولار. مفيش تعميم من غير ما يتشغل تاني.</li>
+      <li>$8,185,030 من إيراد المندوبين بره تغطية الكوتة: قبل أول كوتة، أو بعد آخر واحدة، أو في الفراغ اللي بينهم. محسوبة في الإيراد، مش في التحقيق.</li>
+      <li>تاريخ الكوتة ناقص للمندوبين الجدد: 7 مندوبين عندهم من 3 لـ7 أرباع مقابل 11 للمخضرمين.</li>
+      <li>الكوتة المعدلة بتطلع نسب ربع واحدة ملهاش معنى، عشان كده التقارير بتستخدم الوسيط.</li>
+      <li>الإيراد SubTotal. مفيش تكلفة ولا هامش، فده تحقيق إيراد مش ربحية.</li>
+      <li>أوردرات من 1 مارس 2014 لـ1 مايو 2014 ملهاش كوتة تتقاس عليها، فمستبعدة من التحقيق.</li>
+    </ul>
+    <h4>7. الخطوة الجاية</h4>
+    <ul>
+      <li>الكوتة تتحط لكل ربع على حدة، على منحنى الموسم، بدل ما السنة تتقسم على 4.</li>
+      <li>تقييم المندوب بالإيراد والتحقيق مع بعض، مش بواحد منهم.</li>
+      <li>أعلى 3 مندوبين وخط الدراجات يتحطوا في قائمة متابعة مخاطر.</li>
+    </ul>
+  </div>
+  <div class="deep-body" data-en>
+    <h4>1. In one paragraph</h4>
+    <p>This project takes the AdventureWorks sales database, Microsoft's fictional sample company, and measures every sales rep against the quota they were given.</p>
+    <p>The team runs at 82.6% of quota and only 31.5% of rep-quarters reach it.</p>
+    <p>The shortfall is not one person: the same 17 reps run at 106.7% in autumn quarters and 60.2% in spring ones, while the quota stays flat across the year.</p>
+    <h4>2. The question</h4>
+    <p>The decision behind it: a sales manager wants to know whether the problem is a few people, the way quotas are set, or the shape of the year.</p>
+    <p>Who needs help, and who has been handed a quota that is not fair?</p>
+    <h4>3. The data</h4>
+    <p>AdventureWorks OLTP, Microsoft's sample database, through the CSV export at olafusimichael/AdventureWorksCSV (MIT licence).</p>
+    <p>31,465 orders and 121,317 lines, 31 May 2011 to 1 May 2014, USD. Orders joined to the rep, quota history, territory history, customer and product.</p>
+    <ul>
+      <li>Most orders carry no salesperson: 3,806 of the 31,465 have one, and the rest are online orders that cannot be attributed to anyone.</li>
+      <li>Quota dates are jittered quarter ends, such as 2012-05-30 and 2014-03-01, not calendar quarters.</li>
+      <li>Quotas were revised during the period, some down to a few thousand dollars, which produces meaningless single-period percentages. One rep-quarter shows 9,800%.</li>
+      <li>Quota history is short for the reps who joined late: 7 reps have 3 to 7 covered quarters.</li>
+    </ul>
+    <h4>4. What I did</h4>
+    <ol>
+      <li>Downloaded the CSVs from that repository and loaded them into DuckDB.</li>
+      <li>Joined order header and lines to salesperson, quota history, territory and territory history, customer and store, employee, and product hierarchy.</li>
+      <li>Decided a sale is an order with a salesperson attached: 3,806 orders, $80,487,704.18 of the $109,846,381.40 total.</li>
+      <li>Took revenue as order SubTotal with tax and freight out, and checked it against the sum of LineTotal: the same number.</li>
+      <li>Defined each quota period from that rep's own quota dates, 80 to 100 days, and dropped the first period because it has no known start: 146 rep-quarters across 17 reps.</li>
+      <li>Took territory from territory history on the order date, because reps move territory mid-window.</li>
+      <li>Measured attainment per rep-quarter, then grouped the same rep-quarters by the quarter of the year they end in.</li>
+      <li>Reported medians rather than means, because revised quotas distort the average.</li>
+      <li>Rendered the charts and the dashboard from the same query outputs.</li>
+    </ol>
+    <h4>5. What it found</h4>
+    <ol class="findings">
+      <li><span class="f">The team runs at 82.6% of quota: $72.30M against $87.59M.</span><span class="m">The whole team is short, not one rep.</span></li>
+      <li><span class="f">46 of 146 rep-quarters, 31.5%, reach quota, and the median rep-quarter is 87.2%.</span><span class="m">Most reps miss most of the time.</span></li>
+      <li><span class="f">Autumn quarters run at 106.7% with 26 at quota, spring quarters at 60.2% with one.</span><span class="m">The miss is seasonal, and a flat quota is what makes three quarters of the year look short.</span></li>
+      <li><span class="f">Revenue per rep runs from $172,524 for Syed Abbas on 16 orders to $10,367,007 for Linda Mitchell on 418 orders, a sixty-fold spread.</span><span class="m">The size of the book varies enormously between reps.</span></li>
+      <li><span class="f">Attainment stays between 74% and 94% despite that spread, because each quota is set against the rep's own book.</span><span class="m">Attainment alone hides the difference, so it has to be read next to revenue.</span></li>
+      <li><span class="f">The highest attainment in the panel, 207%, belongs to a rep with a $73,000 quota and $151,257 of revenue.</span><span class="m">The smallest book produces the biggest percentage, so ranking on attainment alone punishes the large books.</span></li>
+      <li><span class="f">The top three reps carry 36.9% of revenue and the top five 56.4%.</span><span class="m">The revenue rests on a handful of names.</span></li>
+      <li><span class="f">Bikes are 82.4% of what the reps sell.</span><span class="m">If one bike line moves, the whole number moves with it.</span></li>
+    </ol>
+    <h4>6. What it does not tell you</h4>
+    <ul>
+      <li>One fictional company, three years, USD. Nothing here generalises without re-running it.</li>
+      <li>$8,185,030 of rep revenue falls outside quota coverage: before a rep's first quota row, after the last one, or in the gaps between them. It is in the revenue totals and not in the attainment panel.</li>
+      <li>Quota history is sparse for late joiners: 7 reps have 3 to 7 covered quarters against 11 for the long-serving ones.</li>
+      <li>Revised quotas produce meaningless single-period percentages, which is why the panel reports medians.</li>
+      <li>Revenue is order SubTotal. There is no cost or margin data, so this is revenue attainment, not profitability.</li>
+      <li>Orders from 1 March 2014 to 1 May 2014 have no quota to measure against and are excluded from attainment.</li>
+    </ul>
+    <h4>7. What I would do next</h4>
+    <ul>
+      <li>Set the quota per quarter on the shape of the season, not as the year divided by four.</li>
+      <li>Judge reps on revenue and attainment together, never on one of them.</li>
+      <li>Put the top three reps and the bikes category on a risk list.</li>
+    </ul>
+  </div>
+        </details>
+
+
+      </div>
+    </article>
+
+    <div class="slot-row">
+      <p class="eyebrow"><span class="num">03</span><span data-ar>محجوز</span><span data-en>Reserved</span></p>
+      <h3><span data-ar>المشروع التالت</span><span data-en>Third project</span></h3>
+      <p data-ar>لسه بختار الداتاسيت. المكان محفوظ في <code>projects/03-next/</code> عشان الصفحة تفضل بنفس الشكل، والشرح لما يخلص هيطلع بنفس الترتيب بتاع المشروعين اللي فوق: فقرة واحدة، السؤال، الداتا، اللي عملته، اللي طلع، الحدود، والخطوة الجاية.</p>
+      <p data-en>The dataset is still being chosen. The slot is held in <code>projects/03-next/</code> so the page keeps its shape, and its write-up will follow the same order as the two above: one paragraph, the question, the data, what I did, what it found, the limits, and what I would do next.</p>
+      <p class="slot-foot"><span class="dot">●</span><span data-ar>التالي</span><span data-en>Next</span></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="read">
+    <h2><span data-ar>إزاي تقرا مشروع</span><span data-en>How to read a project</span></h2>
+    <ol class="steps">
+      <li>
+        <b data-ar>ابدأ بالـREADME</b><b data-en>Start at the README</b>
+        <span data-ar>سبعة أجزاء بنفس الترتيب: فقرة واحدة، السؤال، الداتا، اللي عملته، اللي طلع، الحدود، والخطوة الجاية.</span>
+        <span data-en>Seven parts, always in the same order: one paragraph, the question, the data, what I did, what it found, the limits, what comes next.</span>
+      </li>
+      <li>
+        <b data-ar>بعد كده الـSQL</b><b data-en>Then the SQL</b>
+        <span data-ar>ملف لكل سؤال. شغّلها على ملف DuckDB اللي سكريبت البناء بيعمله.</span>
+        <span data-en>One file per question. Run them against the DuckDB file the build script creates.</span>
+      </li>
+      <li>
+        <b data-ar>بعد كده الـoutputs</b><b data-en>Then the outputs</b>
+        <span data-ar>CSV لكل كويري، زي ما اشتغل بالظبط. كل رقم في الشرح موجود في واحد منهم.</span>
+        <span data-en>One CSV per query, exactly as it ran. Every number in the write-up is in one of them.</span>
+      </li>
+      <li>
+        <b data-ar>بعد كده الداشبورد</b><b data-en>Then the dashboard</b>
+        <span data-ar>الصورة، ومعاها ورقة البناء اللي فيها كل مقياس وكل رسمة عشان تعيد بناء الصفحة في Power BI.</span>
+        <span data-en>The image, plus the build sheet that lists each measure and visual.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="tools">
+    <h2><span data-ar>بشتغل بإيه</span><span data-en>What I work in</span></h2>
+    <table class="stack">
+      <tr>
+        <th>SQL</th>
+        <td data-ar>DuckDB وPostgreSQL. دوال النافذة (<code>LAG</code>، <code>RANK</code>، التراكمي)، وCTEs، ومقارنات الفترات.</td>
+        <td data-en>DuckDB and PostgreSQL. Window functions (<code>LAG</code>, <code>RANK</code>, running totals), CTEs, cohort and period comparisons.</td>
+      </tr>
+      <tr>
+        <th>Python</th>
+        <td data-ar>pandas للتنضيف، وmatplotlib للرسومات ورسم الداشبورد، وopenpyxl لملف Excel.</td>
+        <td data-en>pandas for cleaning, matplotlib for charts and the dashboard render, openpyxl for the Excel workbook.</td>
+      </tr>
+      <tr>
+        <th>Excel</th>
+        <td data-ar>SUMIFS، وINDEX/MATCH، وRANK، وجداول محورية، وشيت ملخص بيتحسب من جديد من استخراج يومي.</td>
+        <td data-en>SUMIFS, INDEX/MATCH, RANK, pivot tables, a summary sheet that recalculates from a daily extract.</td>
+      </tr>
+      <tr>
+        <th>Power BI</th>
+        <td data-ar>موديل نجمة، وجدول تواريخ، ومقاييس DAX، وصفحة واحدة. ورقة البناء موجودة مع المشروع الأول.</td>
+        <td data-en>Star-schema model, date table, DAX measures, one-page layout. The build sheet ships with project 01.</td>
+      </tr>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b data-ar>إبراهيم سند</b><b data-en>Ibrahim Sanad</b>
+      <span class="ar" lang="ar">محلل بيانات</span> · Data Analyst<br>
+      <span class="fine" data-ar>كل رقم في الصفحة دي طالع من الكود اللي في الريبو.</span>
+      <span class="fine" data-en>Every number on this page comes from the code in this repository.</span>
+    </div>
+    <div class="fine">
+      <span data-ar>الداتا: Online Retail II من UCI (CC BY 4.0) · AdventureWorks OLTP من مايكروسوفت (MIT)</span>
+      <span data-en>Data: Online Retail II, UCI Machine Learning Repository (CC BY 4.0) · AdventureWorks OLTP, Microsoft (MIT)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = 'ibrahim-portfolio-lang';
+
+  function apply(lang) {
+    if (lang !== 'ar' && lang !== 'en') lang = 'ar';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.title = lang === 'ar' ? 'إبراهيم سند · محلل بيانات' : 'Ibrahim Sanad · Data Analyst';
+    var buttons = document.querySelectorAll('[data-lang-btn]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    }
+  }
+
+  // a ?lang= or #lang link wins, then the saved choice, then Arabic
+  var fromUrl = null;
+  try {
+    fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (!fromUrl && window.location.hash) {
+      var h = window.location.hash.replace('#', '');
+      if (h === 'ar' || h === 'en') fromUrl = h;
+    }
+  } catch (e) {}
+
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+
+  apply(fromUrl || saved || 'ar');
+
+  var all = document.querySelectorAll('[data-lang-btn]');
+  for (var i = 0; i < all.length; i++) {
+    all[i].addEventListener('click', function () {
+      var lang = this.getAttribute('data-lang-btn');
+      apply(lang);
+      try { window.localStorage.setItem(KEY, lang); } catch (e) {}
+      try { if (window.location.search) history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) {}
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
