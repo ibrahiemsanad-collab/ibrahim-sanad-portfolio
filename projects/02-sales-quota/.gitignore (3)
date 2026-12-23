@@ -1,0 +1,6 @@
+data/csv/
+data/*.duckdb
+outputs/sales_flat.csv
+outputs/rep_quarters.csv
+__pycache__/
+*.pyc
