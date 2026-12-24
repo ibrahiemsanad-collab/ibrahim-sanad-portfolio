@@ -656,13 +656,161 @@ r.setAttribute("data-lang",l);r.setAttribute("lang",l);r.setAttribute("dir",l===
       </div>
     </article>
 
-    <div class="slot-row">
-      <p class="eyebrow"><span class="num">03</span><span data-ar>محجوز</span><span data-en>Reserved</span></p>
-      <h3><span data-ar>المشروع التالت</span><span data-en>Third project</span></h3>
-      <p data-ar>لسه بختار الداتاسيت. المكان محفوظ في <code>projects/03-next/</code> عشان الصفحة تفضل بنفس الشكل، والشرح لما يخلص هيطلع بنفس الترتيب بتاع المشروعين اللي فوق: فقرة واحدة، السؤال، الداتا، اللي عملته، اللي طلع، الحدود، والخطوة الجاية.</p>
-      <p data-en>The dataset is still being chosen. The slot is held in <code>projects/03-next/</code> so the page keeps its shape, and its write-up will follow the same order as the two above: one paragraph, the question, the data, what I did, what it found, the limits, and what I would do next.</p>
-      <p class="slot-foot"><span class="dot">●</span><span data-ar>التالي</span><span data-en>Next</span></p>
-    </div>
+    <article class="card">
+      <a class="shot" href="projects/03-supplier-spend/dashboard/dashboard.png" aria-label="Open the full-size dashboard image">
+        <img src="projects/03-supplier-spend/dashboard/dashboard.png" alt="Dashboard: five KPI cards for AdventureWorks purchasing, spend $56.82M, 79 suppliers, 24 suppliers to reach 80%, top five 25.5%, single-sourced 22%; the top fifteen suppliers with a cumulative share line; the largest price gaps against the cheapest approved supplier; and a table of the top eight suppliers with spend, share, orders, parts, lead time and rejected share.">
+      </a>
+      <div class="body">
+        <p class="eyebrow"><span class="num">03</span><span data-ar>AdventureWorks · المشتريات والموردين</span><span data-en>AdventureWorks · supplier spend</span></p>
+        <h3 data-ar>الخطر مش في المورد، الخطر في القطعة</h3>
+        <h3 data-en>The risk is not the supplier, it is the part</h3>
+        <p class="scope" data-ar>3,689 أمر شراء مكتمل · 8,169 بند · من 16 أبريل 2011 لـ 19 يوليو 2014 · AdventureWorks من مايكروسوفت</p>
+        <p class="scope" data-en>3,689 complete purchase orders · 8,169 lines · 16 April 2011 to 19 July 2014 · AdventureWorks, Microsoft's sample database</p>
+        <div class="cols">
+          <div>
+            <p class="q" data-ar><b>السؤال:</b> مين شايل الصرف، والشركة معتمدة على مورد واحد قد إيه، وإيه اللي مشتري يعمله يوم الاتنين الصبح؟</p>
+            <p class="q" data-en><b>The question:</b> who carries the spend, how dependent is the business on a single supplier, and what would a buyer do differently on Monday morning?</p>
+
+            <p class="finding" data-ar>مفيش مورد مسيطر: أكبر مورد <strong>7.2%</strong> من الصرف، ومحتاجين 24 مورد نوصل بيهم لـ80%. الخطر في القطعة: <strong>59 قطعة</strong> ليها مورد معتمد واحد وبتشيل <strong>$12.35M</strong>، يعني <strong>21.7%</strong> من الصرف، والفرامل لوحدها $4.10M من مورد واحد. وفرق السعر عن أرخص مورد معتمد مكسب حقيقي بس من الدرجة التانية: <strong>$813,896</strong> يعني 1.83%، و64.9% منه في خمس قطع.</p>
+            <p class="finding" data-en>No supplier dominates: the largest is <strong>7.2%</strong> of spend, and it takes 24 suppliers to reach 80%. The dependency is per part: <strong>59 parts</strong> have one approved supplier and carry <strong>$12.35M</strong>, <strong>21.7%</strong> of spend, with brakes alone at $4.10M from one vendor. The gap against the cheapest approved price is real but second-order: <strong>$813,896</strong>, 1.83%, and 64.9% of it sits in five parts.</p>
+          </div>
+          <div>
+            <p class="side-label"><span data-ar>الأرقام</span><span data-en>The numbers</span></p>
+            <ul class="stats">
+              <li><b>$56.82M</b><span data-ar>صرف، 3 سنين</span><span data-en>spend, 3 years</span></li>
+              <li><b>79</b><span data-ar>مورد</span><span data-en>suppliers</span></li>
+              <li><b>7.2%</b><span data-ar>أكبر مورد</span><span data-en>largest supplier</span></li>
+              <li><b>21.7%</b><span data-ar>صرف أحادي المصدر</span><span data-en>single-sourced</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot">
+          <ul class="tools"><li>SQL</li><li>Python</li><li>Excel</li><li>Power BI</li><li>DuckDB</li></ul>
+          <p class="files" dir="ltr">projects/03-supplier-spend/ <code>sql/</code> <code>python/</code> <code>excel/</code> <code>charts/</code> <code>dashboard/</code> <code>outputs/</code></p>
+        </div>
+
+        <details class="deep">
+          <summary><span data-ar>التفاصيل: الشرح كامل</span><span data-en>Details: the full write-up</span></summary>
+  <div class="deep-body" data-ar>
+    <h4>1. في فقرة واحدة</h4>
+    <p>المشروع ده بياخد قاعدة مشتريات AdventureWorks، شركة الدراجات الوهمية اللي مايكروسوفت بتنشرها كداتا تجريبية: 4,012 أمر شراء من أبريل 2011 ليوليو 2014.</p>
+    <p>حللت 3,689 أمر شراء مكتمل بس، بـ$56.82 مليون من 79 مورد و211 قطعة.</p>
+    <p>اللي طلع إن مفيش مورد مسيطر، لكن الاعتماد على مورد واحد موجود على مستوى القطعة: 59 قطعة ليها مورد معتمد واحد وبتشيل 21.7% من الصرف، والفرامل لوحدها $4.10 مليون من مورد واحد.</p>
+    <h4>2. السؤال</h4>
+    <p>القرار اللي ورا المشروع: مشتري عايز يعرف هو معتمد على مين فعلاً، وإيه اللي يعمله الأسبوع الجاي.</p>
+    <p>تلات أسئلة فرعية: التركيز على مستوى المورد ولا على مستوى القطعة؟ الشركة بتدفع أكتر من اللازم على نفس القطعة؟ ينفع أقارن الموردين في سرعة التوريد؟</p>
+    <h4>3. الداتا</h4>
+    <p>AdventureWorks OLTP، قاعدة مايكروسوفت التجريبية، عن طريق تصدير CSV من olafusimichael/AdventureWorksCSV برخصة MIT. شركة دراجات وهمية، فالموردين بتوع قطع: بدالات، جنوط، فرامل.</p>
+    <p>4,012 أمر شراء و8,845 بند، من 16 أبريل 2011 لـ19 يوليو 2014، بالدولار. ربطت هيدر أمر الشراء وسطوره، المورد، قائمة الموردين المعتمدين لكل قطعة (بالسعر والـlead time)، المنتج وتصنيفه، وطريقة الشحن.</p>
+    <ul>
+      <li>مفيش عقود ولا خصومات ولا شروط دفع ولا تاريخ تكلفة ولا سعة موردين. ده صرف على مستوى الأمر، مش تكلفة متفاوض عليها.</li>
+      <li>الأوامر مش كلها صرف: 323 أمر (حالة 1 لـ3) بـ$6.97 مليون لسه معلقة أو مرفوضة.</li>
+      <li>التصنيف في الماستر ناقص: 182 من 211 قطعة ملهاش تصنيف، والتحليل بالتصنيف كان هيغطي 14% من الصرف بس.</li>
+    </ul>
+    <h4>4. اللي عملته</h4>
+    <ol>
+      <li>نزّلت الـCSV من الريبو المذكور وحمّلتها في DuckDB.</li>
+      <li>حسمت إيه اللي يتحسب صرف: أوامر الشراء المكتملة بس (Status = 4). فضل 3,689 أمر من 4,012، و8,169 بند من 8,845، بـ$56.82 مليون من $63.79 مليون، يعني 89.1%.</li>
+      <li>الصرف = إجمالي البند (الكمية × السعر)، من غير ضرائب وشحن، وراجعته على SubTotal في الهيدر: نفس الرقم.</li>
+      <li>السعر من LastReceiptCost مش StandardPrice، لأن كل البنود الـ8,169 مفوترة بسعر الاستلام، وولا بند على سعر الماستر.</li>
+      <li>عملت عائلات القطع من اسم المنتج، عشان التصنيف الناقص، وطلع 11 عائلة بتغطي 100% من الصرف.</li>
+      <li>قست التركيز مرتين: على مستوى المورد (Pareto وHerfindahl)، وعلى مستوى القطعة (عدد الموردين المعتمدين لكل قطعة).</li>
+      <li>قارنت السعر المدفوع بأرخص سعر معتمد لنفس القطعة، في الـ152 قطعة اللي ليها أكتر من مورد.</li>
+      <li>قست التوريد من تاريخ الأمر لتاريخ الشحن مقابل الوعد، ولقيت إن مفيش اختلاف أقيسه.</li>
+      <li>طلعت 8 كويريز، والشارتات والداشبورد والملف من نفس الناتج.</li>
+    </ol>
+    <h4>5. اللي طلع</h4>
+    <ol class="findings">
+      <li><span class="f">أكبر مورد، Superior Bicycles، بـ$4,100,308 يعني 7.2% من الصرف.</span><span class="m">مفيش مورد واحد مسيطر على الصرف.</span></li>
+      <li><span class="f">أعلى 3 موردين = 17.4%، أعلى 5 = 25.5%، أعلى 10 = 43.7%، ومحتاجين 24 مورد لـ80%. مؤشر Herfindahl = 3.0 من 10,000.</span><span class="m">القاعدة واسعة، والتركيز على مستوى المورد منخفض.</span></li>
+      <li><span class="f">بس 59 قطعة ليها مورد معتمد واحد، وبتشيل $12,346,956 يعني 21.7% من الصرف.</span><span class="m">الاعتماد الحقيقي على مستوى القطعة، ومش باين في أي مقياس على مستوى المورد.</span></li>
+      <li><span class="f">الفرامل: قطعتين، مورد واحد، $4,100,308 يعني 7.2% من كل الصرف.</span><span class="m">أوضح نقطة اعتماد مفرد في الداتا.</span></li>
+      <li><span class="f">62.6% من البنود اتشريت بأرخص سعر معتمد، ومتوسط الفرق بين الأرخص والأغلى لنفس القطعة 8.3%، وأقصاه 47.4% في الـTouring Rim: $26.60 مقابل $39.20.</span><span class="m">نفس القطعة بتتشري بسعرين مختلفين.</span></li>
+      <li><span class="f">تحويل كل بند لأرخص مورد معتمد كان هيوفر $813,896 يعني 1.83% من $44.47 مليون صرف القطع متعددة المصادر. 64.9% من التوفير في 5 قطع، والـTouring Rim لوحده $311,850.</span><span class="m">مكسب حقيقي، بس مش هو الخطر.</span></li>
+      <li><span class="f">التوريد مينفعش يتقارن: كل الـ8,169 بند اتشحنوا في 9 أيام بالظبط مقابل وعد 14 يوم، 0% متأخر، والاستلام 99.05% من المطلوب و1.18% مرفوض.</span><span class="m">مفيش اختلاف بين الموردين، فمفيش ترتيب بالسرعة أو الالتزام.</span></li>
+      <li><span class="f">الفلوس رايحة فين: بدالات 21.5%، كاوتش 20.6%، جنوط 16.5%، سروج ومساند 15.1%، درايف ترين 13.8%، فرامل 7.2%، و36.3% على قطع الماستر مش مصنفها أصلاً.</span><span class="m">التصنيف ناقص، عشان كده العائلات متعملة من اسم المنتج.</span></li>
+    </ol>
+    <h4>6. الحدود</h4>
+    <ul>
+      <li>شركة وهمية واحدة، تلات سنين، بالدولار، وقاعدة بتتصرف بانتظام مريب: شحن 9 أيام ثابت وأسعار ثابتة لكل مورد. مفيش تعميم من غير إعادة تشغيل.</li>
+      <li>التأخير مش قابل للقياس: مفيش تاريخ استلام، والشحن ثابت 9 أيام. الالتزام والموثوقية ومعدل التوريد بره متناول الداتا.</li>
+      <li>مفيش عقود ولا خصومات ولا شروط دفع، ففرق السعر ده فرق لستة أسعار مش تكلفة متفاوض عليها.</li>
+      <li>الجودة حقل واحد، الكمية المرفوضة. مورد بيشحن متأخر ومحدش بيرفض منه يبان زي الكويس.</li>
+      <li>عائلات القطع متعملة من الأسماء بقواعد بسيطة، وتصنيف حقيقي كان هينقل ملايين بين العائلات.</li>
+      <li>فرق السعر بيفترض إن أرخص مورد معتمد يقدر يشيل الكمية، ومفيش داتا سعة تتأكد منها.</li>
+      <li>323 أمر شراء (حالة 1 لـ3) بـ$6.97 مليون مستبعدة. جزء منها هيبقى صرف، لكنه مش صرف لسه.</li>
+      <li>ده صرف مش ربحية: مفيش تكلفة ولا هامش في الداتا.</li>
+    </ul>
+    <h4>7. الخطوة الجاية</h4>
+    <ul>
+      <li>اعتماد مورد تاني للـ59 قطعة أحادية المصدر، والبداية بالفرامل: $12.35 مليون من غير أي بديل.</li>
+      <li>تصحيح الـlead time في ماستر الموردين: الماستر بيقول 15 لـ19 يوم، وكل أمر في أربع سنين اتشحن في 9.</li>
+      <li>بعد كده فرق السعر بالترتيب: خمس قطع فيها تلتين الـ$813,896، والـTouring Rim لوحده 38% منه.</li>
+    </ul>
+  </div>
+  <div class="deep-body" data-en>
+    <h4>1. In one paragraph</h4>
+    <p>This project takes the AdventureWorks purchasing database, the fictional bicycle company Microsoft ships as sample data: 4,012 purchase orders from April 2011 to July 2014.</p>
+    <p>It analyses the 3,689 complete orders only, $56.82M of spend across 79 suppliers and 211 parts.</p>
+    <p>No supplier dominates, but the single-source dependency is real at the part level: 59 parts have one approved supplier and carry 21.7% of spend, and brakes alone are $4.10M from one vendor.</p>
+    <h4>2. The question</h4>
+    <p>The decision behind it: a buyer wants to know who they actually depend on, and what to do about it next week.</p>
+    <p>Three follow-ups: is the concentration at the supplier level or the part level, is the business paying more than it needs to for the same part, and can suppliers be compared on delivery?</p>
+    <h4>3. The data</h4>
+    <p>AdventureWorks OLTP, Microsoft's sample database, through the CSV export at olafusimichael/AdventureWorksCSV (MIT licence). A fictional bicycle manufacturer, so the suppliers are component vendors: pedals, rims, brakes.</p>
+    <p>4,012 purchase orders and 8,845 lines, 16 April 2011 to 19 July 2014, USD. Joined the order header and detail, the vendor, the approved vendor list per part with price and lead time, the product hierarchy, and the ship method.</p>
+    <ul>
+      <li>No contracts, rebates, payment terms, cost history or supplier capacity. This is order-level spend, not a negotiated cost.</li>
+      <li>Not every order is spend: 323 orders in status 1 to 3, $6.97M, are pending, approved or rejected rather than spent.</li>
+      <li>The master is poorly categorised: 182 of the 211 parts have no subcategory, so a category analysis would have covered 14% of spend.</li>
+    </ul>
+    <h4>4. What I did</h4>
+    <ol>
+      <li>Downloaded the CSVs from that repository and loaded them into DuckDB.</li>
+      <li>Decided what counts as spend: complete purchase orders only (Status = 4). That leaves 3,689 of 4,012 orders and 8,169 of 8,845 lines, $56.82M of $63.79M, 89.1%.</li>
+      <li>Took spend as line total (quantity times price) with tax and freight out, and checked it against the header SubTotal: the same number.</li>
+      <li>Used LastReceiptCost rather than StandardPrice, because every one of the 8,169 lines is billed at the receipt cost and no line sits at the master price.</li>
+      <li>Derived part families from the product name, because of the gaps in the master, and the 11 families cover 100% of spend.</li>
+      <li>Measured concentration twice: at the supplier level (Pareto and Herfindahl), and at the part level (how many approved suppliers each part has).</li>
+      <li>Compared the price paid with the cheapest approved price for the same part, across the 152 parts with more than one approved supplier.</li>
+      <li>Measured delivery from order date to ship date against the promised date, and found nothing to measure.</li>
+      <li>Ran eight queries, and rendered the charts, the dashboard and the workbook from the same outputs.</li>
+    </ol>
+    <h4>5. What it found</h4>
+    <ol class="findings">
+      <li><span class="f">The largest supplier, Superior Bicycles, is $4,100,308, 7.2% of spend.</span><span class="m">No single supplier dominates the spend.</span></li>
+      <li><span class="f">The top three suppliers carry 17.4%, the top five 25.5%, the top ten 43.7%, and it takes 24 suppliers to reach 80%. The Herfindahl index is 3.0 on a 0 to 10,000 scale.</span><span class="m">The base is wide, and supplier-level concentration is low.</span></li>
+      <li><span class="f">But 59 parts have one approved supplier and carry $12,346,956, 21.7% of spend.</span><span class="m">The real dependency sits at the part level, invisible in any supplier-level measure.</span></li>
+      <li><span class="f">Brakes: two parts, one supplier, $4,100,308, 7.2% of all spend.</span><span class="m">The clearest single-source exposure in the data.</span></li>
+      <li><span class="f">62.6% of order lines were billed at the cheapest approved price, the average spread between the cheapest and dearest approved supplier for the same part is 8.3%, and the widest is 47.4% on the Touring Rim, $26.60 against $39.20.</span><span class="m">The same part gets bought at two different prices.</span></li>
+      <li><span class="f">Moving every line to the cheapest approved price would have saved $813,896, 1.83% of the $44.47M spent on multi-source parts. 64.9% of that saving is in five parts, and the Touring Rim alone is $311,850.</span><span class="m">A real saving, but not the risk.</span></li>
+      <li><span class="f">Delivery cannot be compared: all 8,169 lines shipped in exactly 9 days against a 14 day promise, 0% late, with 99.05% of ordered quantity received and 1.18% rejected.</span><span class="m">No variation between suppliers means no ranking on speed or reliability.</span></li>
+      <li><span class="f">Where the money goes: pedals 21.5%, tires and tubes 20.6%, wheels and rims 16.5%, saddles and seat posts 15.1%, drivetrain 13.8%, brakes 7.2%, and 36.3% on parts the master does not categorise at all.</span><span class="m">The master is incomplete, which is why the families come from the product name.</span></li>
+    </ol>
+    <h4>6. What it does not tell you</h4>
+    <ul>
+      <li>One fictional company, three years, USD, and a purchasing database that behaves suspiciously regularly: constant 9 day shipping and prices fixed per vendor. Nothing here generalises without re-running it.</li>
+      <li>Lateness cannot be measured: there is no receipt date and shipping is a constant 9 days. On-time delivery, reliability and fill rate are out of reach.</li>
+      <li>No contracts, rebates or payment terms, so the price gap is a list-price gap, not a negotiated-cost gap.</li>
+      <li>Quality is one field, the rejected quantity. A supplier that ships late and is never rejected looks the same as a good one.</li>
+      <li>The part families come from the product name on simple rules, and a real taxonomy would move millions between families.</li>
+      <li>The price gap assumes the cheapest approved supplier could absorb the volume, and there is no capacity data to check that.</li>
+      <li>The 323 orders in status 1 to 3, $6.97M, are excluded. Some of that money will become spend; it is not spend yet.</li>
+      <li>This is spend, not profitability: there is no cost or margin data.</li>
+    </ul>
+    <h4>7. What I would do next</h4>
+    <ul>
+      <li>Qualify a second source for the 59 single-sourced parts, starting with brakes: $12.35M with no fallback.</li>
+      <li>Re-baseline the vendor master lead times: it says 15 to 19 days, and every order in four years shipped in 9.</li>
+      <li>Then work the price gap in order of size: five parts hold two-thirds of the $813,896, and the Touring Rim alone 38% of it.</li>
+    </ul>
+  </div>
+        </details>
+
+
+      </div>
+    </article>
+
   </section>
 
   <section class="wrap" id="read">
