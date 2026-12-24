@@ -1,0 +1,2 @@
+lines,received_pct,rejected_pct,distinct_ship_days,min_ship_days,max_ship_days,distinct_promised_days,min_promised_days,max_promised_days,lines_late
+8169,99.05,1.18,1,9,9,1,14,14,0.0
