@@ -14,7 +14,7 @@ This repository is the portfolio. Each folder is one finished piece of work on a
 | --- | --- | --- | --- | --- |
 | 01 | [Online retail revenue](projects/01-online-retail/) | How did revenue move month by month, and which markets carry the business? | SQL, Python, Excel, Power BI | Seasonal, not growing: November peaks in both years, like-for-like revenue −0.8%, UK 85.2% of revenue |
 | 02 | [AdventureWorks sales rep quota attainment](projects/02-sales-quota/) | Who is hitting quota, and what separates the reps who do? | SQL, Python, Excel, Power BI | The shortfall is seasonal, not one rep: 106.7% in autumn quarters, 60.2% in spring, 82.6% team attainment |
-| 03 | [Third project](projects/03-next/) | Slot reserved | SQL, Python, dashboard | Next |
+| 03 | [AdventureWorks supplier spend and concentration](projects/03-supplier-spend/) | Who carries the spend, how dependent is the business on one supplier, and what would a buyer do differently? | SQL, Python, Excel, Power BI | No supplier dominates (largest 7.2%, 24 suppliers to 80%), but 59 single-sourced parts carry 21.7% of spend, and brakes are $4.10M from one vendor |
 
 ---
 
@@ -85,11 +85,41 @@ This repository is the portfolio. Each folder is one finished piece of work on a
 
 **What I would do next.** Set the quota per quarter on the shape of the season, judge reps on revenue and attainment together, and put the top three reps and the bikes category on a risk list.
 
-### 03 · Third project
+### 03 · AdventureWorks: supplier spend, concentration and price
 
-[`projects/03-next`](projects/03-next/) · slot reserved
+[`projects/03-supplier-spend`](projects/03-supplier-spend/)
 
-Held so the page and the repository keep the same shape.
+**In one paragraph.** The purchasing side of Microsoft's AdventureWorks sample database, asked who actually carries the spend and how much of the business rests on one supplier. No supplier dominates: the largest is 7.2% of spend and it takes 24 suppliers to reach 80%. The dependency is at the part level instead: 59 parts have a single approved supplier and carry $12.35M, 21.7% of spend, with brakes alone at $4.10M from one vendor.
+
+**The question.** A buyer wants to know who they actually depend on, and what to do about it next week. Three follow-ups made it worth doing: is the concentration at the supplier level or the part level, is the business paying more than it needs to for the same part, and can suppliers be compared on delivery at all.
+
+**The data.** AdventureWorks OLTP, Microsoft's sample database, through the 2019 CSV export at [olafusimichael/AdventureWorksCSV](https://github.com/olafusimichael/AdventureWorksCSV) (MIT): 4,012 purchase orders and 8,845 lines, 16 April 2011 to 19 July 2014, USD, a fictional bicycle manufacturer so the suppliers are component vendors. What was wrong with it: 323 orders are pending, approved or rejected rather than spent, the product master leaves 182 of the 211 parts uncategorised, there is no receipt date (only a ship date), and there are no contracts, rebates, cost history or capacity data.
+
+**What I did.**
+
+1. Downloaded the CSVs and loaded them into DuckDB.
+2. Decided what counts as spend: complete purchase orders only (Status = 4), which leaves 3,689 of 4,012 orders and 8,169 of 8,845 lines, $56.82M of $63.79M.
+3. Took spend as the line total with tax and freight out, and checked it against the header SubTotal: the same number.
+4. Used LastReceiptCost rather than StandardPrice, because every line is billed at the receipt cost and no line sits at the master price.
+5. Derived 11 part families from the product name, because the master leaves 182 parts uncategorised and a category analysis would have covered 14% of spend.
+6. Measured concentration twice, at the supplier level (Pareto, Herfindahl) and at the part level (approved suppliers per part).
+7. Compared the price paid with the cheapest approved price for the same part, across the 152 parts with more than one approved supplier.
+8. Measured delivery from order date to ship date against the promised date, and found nothing to measure.
+9. Rendered the charts and the dashboard from the same query outputs.
+
+**What it found.**
+
+1. **The largest supplier, Superior Bicycles, is 7.2% of spend ($4,100,308).** The top three carry 17.4%, the top five 25.5%, the top ten 43.7%, and it takes 24 suppliers to reach 80%. The Herfindahl index is 3.0 on a 0 to 10,000 scale.
+2. **The dependency is per part: 59 parts have one approved supplier and carry $12,346,956, 21.7% of spend.** That number is invisible in any supplier-level measure, which is the point of measuring it per part.
+3. **Brakes are two parts, one supplier, $4,100,308, 7.2% of all spend.** The clearest single-source exposure in the data.
+4. **62.6% of order lines were billed at the cheapest approved price.** The average spread between the cheapest and dearest approved supplier for the same part is 8.3%, and the widest is 47.4% on the Touring Rim, $26.60 against $39.20.
+5. **Moving every line to the cheapest approved price would have saved $813,896, 1.83%** of the $44.47M spent on multi-source parts, and 64.9% of that saving is in five parts. The Touring Rim alone is $311,850. Real, but second-order next to the single-source exposure.
+6. **Delivery cannot be compared.** All 8,169 lines shipped in exactly 9 days against a 14 day promise, 0% late, 99.05% of ordered quantity received and 1.18% rejected, while the vendor master claims lead times of 15 to 19 days. No variation means no supplier can be ranked on speed or reliability from this data.
+7. **Pedals are 21.5% of spend, tires and tubes 20.6%, wheels and rims 16.5%,** and 36.3% of spend sits on parts the master does not categorise at all.
+
+**What it does not tell you.** One fictional company, three years, USD, and a purchasing database that behaves suspiciously regularly (constant 9 day shipping, prices fixed per vendor). Lateness cannot be measured: there is no receipt date and shipping is a constant. No contracts or rebates, so the price gap is a list-price gap. Quality is one field. The part families are derived from product names. The price gap assumes the cheapest supplier could absorb the volume. And it is spend, not profitability: there is no cost or margin data.
+
+**What I would do next.** Qualify a second source for the 59 single-sourced parts, starting with brakes. Re-baseline the vendor master lead times. Then work the price gap in order of size, starting with the five parts that hold two-thirds of it.
 
 ---
 
@@ -132,7 +162,16 @@ Held so the page and the repository keep the same shape.
     │   ├── dashboard/          dashboard.png and POWERBI.md (build sheet)
     │   ├── outputs/            8 CSVs, one per query
     │   └── data/               where the source files go (not committed)
-    └── 03-next/                reserved
+    └── 03-supplier-spend/
+        ├── README.md           the seven-part write-up, Arabic and English
+        ├── sql/                8 query files
+        ├── python/             build_dataset, run_queries, make_charts, build_excel, export_for_powerbi
+        ├── excel/              supplier_spend.xlsx
+        ├── charts/             4 charts as PNG
+        ├── dashboard/          dashboard.png and POWERBI.md (build sheet)
+        ├── outputs/            8 CSVs, one per query
+        ├── data/               where the source files go (not committed)
+        └── requirements.txt
 ```
 
 ## Reproducing a project
@@ -141,7 +180,7 @@ Each project folder has its own `requirements.txt` and a "How to reproduce it" b
 
 ## Data and licences
 
-All datasets are public and free to download. Project 01 uses Online Retail II from the UCI Machine Learning Repository under CC BY 4.0. Project 02 uses AdventureWorks OLTP, Microsoft's sample database, under the MIT licence. The source files are not committed; project 01's `data/README.md` says where to get it.
+All datasets are public and free to download. Project 01 uses Online Retail II from the UCI Machine Learning Repository under CC BY 4.0. Projects 02 and 03 use AdventureWorks OLTP, Microsoft's sample database, under the MIT licence: project 02 the sales side, project 03 the purchasing side. The source files are not committed; project 01's `data/README.md` says where to get it.
 
 <!-- CONTACT: add your email and LinkedIn URL here once you want them public.
      Example:
