@@ -166,7 +166,8 @@ image was rendered from the same query outputs with Python, so the numbers on it
 
 ## The workbook
 
-`excel/document_control_register.xlsx` is the working register, not a picture of one: the
+`excel/document_control_register.xlsx` is the working register, not a picture of one (built by
+`python3 python/build_excel.py`, and not committed here, like the raw data): the
 documents, the revision log, the transmittals and the transmittal lines, with the checks as live
 formulas. Change a review date in `Revisions` and the late-day counts, the discipline summary and
 the KPIs all recalculate. The `Lines` sheet holds the stale check that produces finding 4, and
