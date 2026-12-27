@@ -347,8 +347,8 @@ r.setAttribute("data-lang",l);r.setAttribute("lang",l);r.setAttribute("dir",l===
 
   <section class="wrap" id="what">
     <h2><span data-ar>الصفحة دي إيه</span><span data-en>What this is</span></h2>
-    <p class="lede" data-ar>مشاريع شغلتها بنفسي على داتاسيتس عامة، عشان أعمل شغل المحلل البياني في فريق تجاري مش أوصفه. <strong>مفيش داتا عملاء ومفيش أرقام على الله:</strong> كل رقم في الصفحة دي طالع من الكود اللي في الريبو، وملف الـCSV اللي جاي منه موجود جنبه.</p>
-    <p class="lede" data-en>Self-directed projects on public datasets, built to do the work a data analyst does in a commercial team rather than describe it. <strong>No client data and no invented numbers:</strong> every figure on this page is produced by the code in this repository, and the CSV each one comes from is committed beside it.</p>
+    <p class="lede" data-ar>مشاريع شغلتها بنفسي، عشان أعمل الشغل نفسه مش أوصفه. تلاتة منهم على داتاسيتس عامة، والرابع سجل مستندات لمشروع محاكى أنا اللي بنيته والكود اللي بيولّده في الريبو. <strong>مفيش داتا عملاء ومفيش أرقام على الله:</strong> كل رقم في الصفحة دي طالع من الكود اللي في الريبو.</p>
+    <p class="lede" data-en>Self-directed projects, built to do the work rather than describe it. Three of them run on public datasets; the fourth is a document control register for a simulated project I built, and the code that generates it is in the repository. <strong>No client data and no invented numbers:</strong> every figure on this page is produced by the code in this repository.</p>
   </section>
 
   <section class="wrap" id="projects">
@@ -811,6 +811,157 @@ r.setAttribute("data-lang",l);r.setAttribute("lang",l);r.setAttribute("dir",l===
       </div>
     </article>
 
+    <article class="card">
+      <a class="shot" href="projects/04-document-control/dashboard/dashboard.png" aria-label="Open the full-size dashboard image">
+        <img src="projects/04-document-control/dashboard/dashboard.png" alt="Dashboard: five KPI cards for a simulated document control register, 600 documents, 1,140 revisions, 614 transmittals, 38.6% of reviews late, 6.5% of transmittals with a replaced revision; reviews late by discipline; revisions per document with the cumulative share of late days; transmittals with a replaced revision by month; and a table of the ten documents that took the most review time.">
+      </a>
+      <div class="body">
+        <p class="eyebrow"><span class="num">04</span><span data-ar>مشروع محاكى · ضبط المستندات</span><span data-en>Simulated project · document control</span></p>
+        <h3 data-ar>التأخير مش في كل الورق، هو في تخصص و68 مستند</h3>
+        <h3 data-en>The delay is not in all the paperwork. It is in one discipline and 68 documents</h3>
+        <p class="scope" data-ar>600 مستند · 1,140 إصدار · 614 توزيعة · 12 شهر · مشروع محاكى، من 27 يناير 2025 لـ 30 يناير 2026</p>
+        <p class="scope" data-en>600 documents · 1,140 revisions · 614 transmittals · 12 months · a simulated project, 27 January 2025 to 30 January 2026</p>
+        <div class="cols">
+          <div>
+            <p class="q" data-ar><b>السؤال:</b> وقت المستند بيروح فين: في الخروج من المكتب، ولا في رجوع المراجعة، ولا في اللف في حلقة التعديل — وكام مرة بتطلع نسخة قديمة اتبدلت خلاص؟</p>
+            <p class="q" data-en><b>The question:</b> where does the time go: out of the office, back from the reviewer, or round the rework loop, and how often does a copy leave with a revision that has already been replaced?</p>
+
+            <p class="finding" data-ar>الوسيط بيرجع في <strong>14 يوم</strong> بالظبط، يعني المراجعة بتاخد المهلة كلها، لكن <strong>38.6%</strong> من المراجعات رجعت بعد ميعادها بمتوسط 8.8 يوم — <strong>3,800 يوم مراجعة</strong>. وMEP لوحدها 28% من المستندات و<strong>40%</strong> من التأخير. و<strong>68 مستند</strong> محتاجين 4 إصدارات أو أكتر شايلين <strong>27%</strong> من الأيام دي. و<strong>40 توزيعة من 614 (6.5%)</strong> طلعت بنسخة اتستبدلت قبل ما تطلع، أعلاها عند مقاول الهياكل المعدنية 7.2%.</p>
+            <p class="finding" data-en>The median review comes back in <strong>14 days</strong>, exactly the allowance, but <strong>38.6%</strong> came back late by an average of 8.8 days: <strong>3,800 review-days</strong>. MEP alone is 28% of the register and <strong>40%</strong> of the delay, and <strong>68 documents</strong> needing four revisions or more carry <strong>27%</strong> of those days. And <strong>40 of the 614 transmittals (6.5%)</strong> went out with a revision that had already been replaced, worst with the steel subcontractor at 7.2%.</p>
+          </div>
+          <div>
+            <p class="side-label"><span data-ar>الأرقام</span><span data-en>The numbers</span></p>
+            <ul class="stats">
+              <li><b>600</b><span data-ar>مستند</span><span data-en>documents</span></li>
+              <li><b>1,140</b><span data-ar>إصدار</span><span data-en>revisions</span></li>
+              <li><b>38.6%</b><span data-ar>مراجعات متأخرة</span><span data-en>reviews late</span></li>
+              <li><b>6.5%</b><span data-ar>توزيعات بنسخة قديمة</span><span data-en>stale transmittals</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot">
+          <ul class="tools"><li>Excel</li><li>SQL</li><li>Python</li><li>DuckDB</li></ul>
+          <p class="files" dir="ltr">projects/04-document-control/ <code>sql/</code> <code>python/</code> <code>excel/</code> <code>charts/</code> <code>dashboard/</code> <code>outputs/</code></p>
+        </div>
+
+        <details class="deep">
+          <summary><span data-ar>التفاصيل: الشرح كامل</span><span data-en>Details: the full write-up</span></summary>
+  <div class="deep-body" data-ar>
+    <h4>1. في فقرة واحدة</h4>
+    <p>المشروع ده نظام ضبط مستندات لمشروع محاكى مدته 12 شهر: توريد وتشطيب مخزن ومبنى إداري في العاشر من رمضان. مفيش عميل ولا شركة وراه — السجل والإصدارات والتوزيعات مولّدة بكود في الريبو، والقواعد مكتوبة فيه، فتقدر تشغّله وتتأكد من كل رقم.</p>
+    <p>600 مستند و1,140 إصدار و614 توزيعة على 12 شهر. الوسيط بيرجع في 14 يوم بالظبط، لكن 38.6% من المراجعات رجعت بعد ميعادها، والتأخير مش موزّع: MEP لوحدها 40% منه، و68 مستند شايلين 27% من الأيام الضايعة.</p>
+    <h4>2. السؤال</h4>
+    <p>القرار اللي ورا المشروع: كونترولر مستندات عايز يعرف الورق بيتحرك ولا واقف، وفين بالظبط.</p>
+    <p>تلات أسئلة فرعية: التأخير موزّع على السجل ولا مركز في تخصص ومستندات معينة؟ اللف في حلقة التعديل هو اللي بياكل الوقت ولا المراجعة الأولى؟ والسجل لسه متطابق مع لوج الإصدارات في الآخر؟</p>
+    <h4>3. الداتا</h4>
+    <p>مشروع محاكى رقم 2417، 12 شهر من 27 يناير 2025 لـ 30 يناير 2026. خمس تخصصات (معماري، إنشائي، كهروميكانيكال، حريق، مدني)، سبع أنواع مستندات (لوحات، شوب دروينج، مواصفات،method statements، ITP، مواد، تقارير)، وأربع جهات: عميل، استشاري، مقاول رئيسي، ومقاولين باطن.</p>
+    <ul>
+      <li>مفيش تكاليف ولا برنامج زمني ولا مدة رد تعاقدية غير مهلة مراجعة واحدة لكل نوع مستند (7 لـ21 يوم).</li>
+      <li>مفيش مراسلات حقيقية: الطبقة اللي بيشتغل عليها كونترولر المستندات بس.</li>
+      <li>الملفات الخام والـDuckDB مش مرفوعة، الكود بيولّدها من جديد بنفس الأرقام.</li>
+    </ul>
+    <h4>4. اللي عملته</h4>
+    <ol>
+      <li>ولّدت السجل ولوج الإصدارات ولوج التوزيعات كتصدير ملخبط زي اللي بيوصلك فعلاً، بكود في الريبو (seed ثابت).</li>
+      <li>نضفت التواريخ: تلات صيغ في نفس العمود، و5,248 خلية تاريخ، وولا واحدة طلعت فاضية.</li>
+      <li>شلت 6 أرقام مستندات مكررة من غير تاريخ إصدارات وراها: 606 صف بقوا 600 مستند.</li>
+      <li>لقيت 11 إصدار ناقص من اللوج (A بعدين C)، وسبتهم متسجلين كفجوة لأن التوزيعة بتثبت إنهم طلعوا.</li>
+      <li>صلّحت 9 تواريخ إصدار بترجع لورا، 7 منهم كانوا بيكسروا الترتيب فعلاً.</li>
+      <li>وحّدت أسماء المراجعين اللي مكتوبة بأربع طرق، وسيبت 34 مراجعة من غير اسم.</li>
+      <li>بنيت فحصين: نسخة قديمة (هل الإصدار اللي طلع كان الأحدث يوم التوزيعة؟) وتعارض السجل مع اللوج.</li>
+      <li>طلعت 10 كويريز، والشارتات والداشبورد وملف الإكسل من نفس الناتج.</li>
+      <li>عملت ملف Excel شغال: السجل ولوج الإصدارات والتوزيعات، وكل الفحوصات فيه معادلات حية بتتحسب لوحدها لما تغيّر تاريخ.</li>
+    </ol>
+    <h4>5. اللي طلع</h4>
+    <ol class="findings">
+      <li><span class="f">الوسيط 14 يوم بالظبط، يعني المراجعة بتاخد المهلة كلها، لكن 434 مراجعة من 1,125 (38.6%) رجعت بعد ميعادها بمتوسط 8.8 يوم.</span><span class="m">الوسيط بيخلي السجل يبان سليم؛ نسبة اللي بيفوت هي اللي بتوقف الشغل.</span></li>
+      <li><span class="f">3,800 يوم مراجعة ضايعة في 12 شهر.</span><span class="m">ده حجم التأخير اللي بيتراكم على البرنامج.</span></li>
+      <li><span class="f">MEP: 167 مستند من 600 (28%)، بس 175 مراجعة متأخرة من 325 (53.8%) و1,528 يوم — 40% من كل التأخير. والوسيط عندها 15 يوم مقابل مهلة 14.</span><span class="m">التأخير مركز في تخصص، مش في الاستشاري كله.</span></li>
+      <li><span class="f">الحريق 46.2% متأخر، والمعماري 36.7%، والإنشائي 29.3%، والمدني 18% بس.</span><span class="m">MEP والحريق مع بعض = 62% من الأيام الضايعة.</span></li>
+      <li><span class="f">301 مستند (50.2%) قفلوا من أول إصدار، و68 مستند (11.3%) احتاجوا 4 إصدارات أو أكتر وشايلين 1,023 يوم — 26.9% من التأخير — بمتوسط 15 يوم للمستند مقابل 3.4 للأول.</span><span class="m">حلقة التعديل هي اللي بتاكل الوقت، مش المراجعة الأولى.</span></li>
+      <li><span class="f">341 إصدار اترفض (29.9% من كل الإصدارات).</span><span class="m">تلت الورق بيعدي على الأقل مرة زيادة.</span></li>
+      <li><span class="f">40 سطر من 1,151 (3.5%) طلع بإصدار كان اتبدّل خلاص، في 40 توزيعة من 614 (6.5%). أعلى نسبة عند مقاول الهياكل المعدنية: 14 من 194 (7.2%).</span><span class="m">ده الفشل اللي وظيفة كونترولر المستندات أصلاً موجودة عشانه.</span></li>
+      <li><span class="f">14 مستند (2.3%) السجل فيه إصدار مش مطابق لآخر إصدار في اللوج.</span><span class="m">قليل، بس كل واحد فيهم مستند محدش يعرف يسمّي نسخته الحالية بثقة.</span></li>
+      <li><span class="f">531 توزيعة من 614 (86.5%) رجعت متأكدة، بمتوسط 6.3 يوم، و83 (13.5%) مرجعتش. والفرق بين الطرق (Shared drive 87.1%، Aconex 87.9%، إيميل 85.1%، ورقي 83.8%) مش معنوي.</span><span class="m">الإقرار عادة عند المستلم، مش خاصية في النظام.</span></li>
+    </ol>
+    <h4>6. الحدود</h4>
+    <ul>
+      <li>مشروع محاكى: مفيش عميل ولا عقد ولا داتا حقيقية. الأرقام دي بتوصف النظام اللي بنيته، مش مشروع حقيقي.</li>
+      <li>مهلة مراجعة واحدة لكل نوع مستند، ومفيش مراجعة متعددة المستويات ولا تعليقات مفصلة.</li>
+      <li>مفيش تكاليف ولا أثر مالي للتأخير، فالتأخير محسوب بالأيام مش بالفلوس.</li>
+      <li>المراجعين 5 أسماء، فمفيش تحليل على مستوى الشخص.</li>
+      <li>التأخير مش قابل للفصل بين الاستشاري والمقاول من غير مراسلات، ودي مش في الداتا.</li>
+      <li>الفحص بيحسب النسخة القديمة على تاريخ التوزيعة، فأي إعادة إصدار في نفس اليوم مش بتتحسب خطأ.</li>
+    </ul>
+    <h4>7. الخطوة الجاية</h4>
+    <ul>
+      <li>متابعة المراجعة تتركز على MEP والحريق: 62% من التأخير و38% من المستندات.</li>
+      <li>الـ68 مستند اللي عندهم 4 إصدارات أو أكتر يتعملوا ليستة بأرقامها وتتمشي في يوم واحد.</li>
+      <li>فحص النسخة القديمة يتحط في التوزيعة نفسها: عمود واحد بيقارن الإصدار اللي طالع بالأحدث يوم الإرسال.</li>
+      <li>مطابقة السجل مع اللوج كل أسبوع بدل ما تتلاقى وقت التسليم.</li>
+    </ul>
+  </div>
+  <div class="deep-body" data-en>
+    <h4>1. In one paragraph</h4>
+    <p>This is a document control system for a simulated twelve-month project: a warehouse and admin block fit-out in 10th of Ramadan City. There is no client and no company behind it. The register, the revisions and the transmittals are generated by the code in the repository, which states every rule, so the whole thing can be re-run and checked.</p>
+    <p>600 documents, 1,140 revisions and 614 transmittals over twelve months. The median review comes back in 14 days, exactly the allowance, but 38.6% came back late, and the delay is not spread: MEP alone carries 40% of it, and 68 documents carry 27% of the lost days.</p>
+    <h4>2. The question</h4>
+    <p>The decision behind it: a document controller wants to know whether the paperwork is moving, and where it is stuck.</p>
+    <p>Three follow-ups: is the lateness spread across the register or concentrated in one discipline and a few documents, is the rework loop what costs the time rather than the first review, and does the register still agree with the revision log at the end.</p>
+    <h4>3. The data</h4>
+    <p>Simulated project 2417, twelve months from 27 January 2025 to 30 January 2026. Five disciplines (architecture, structural, mechanical and electrical, fire, civil), seven document types (drawings, shop drawings, specifications, method statements, inspection and test plans, material submissions, reports) and four parties: client, consultant, main contractor and two subcontractors.</p>
+    <ul>
+      <li>No costs, no programme dates and no contractual response period beyond one review allowance per document type (7 to 21 days).</li>
+      <li>No real correspondence: only the paperwork layer, which is the layer a document controller owns.</li>
+      <li>The raw files and the DuckDB database are not committed; the generator rebuilds them and returns the same numbers.</li>
+    </ul>
+    <h4>4. What I did</h4>
+    <ol>
+      <li>Generated the register, the revision log and the transmittal log as a messy export, the way one actually arrives, from code in the repository with a fixed seed.</li>
+      <li>Cleaned the dates: three formats in one column, 5,248 date cells, none left unparsed.</li>
+      <li>Dropped six duplicate document numbers that had no revision history behind them: 606 rows became 600 documents.</li>
+      <li>Found eleven revisions missing from the log (A then C) and kept them as gaps, because the transmittal proves they went out.</li>
+      <li>Repaired nine revision dates that ran backwards, seven of which actually broke the order.</li>
+      <li>Mapped reviewer initials written four ways to one name, and kept 34 revisions with no reviewer as Not recorded.</li>
+      <li>Built two checks: whether the revision sent was the current one on the transmittal date, and whether the register agrees with the log.</li>
+      <li>Ran ten queries, and rendered the charts, the dashboard and the workbook from the same outputs.</li>
+      <li>Built a working Excel register: documents, revisions, transmittals and lines, with every check as a live formula that recalculates when a date changes.</li>
+    </ol>
+    <h4>5. What it found</h4>
+    <ol class="findings">
+      <li><span class="f">The median turnaround is 14 days, exactly the allowance, but 434 of 1,125 reviews (38.6%) came back late by an average of 8.8 days.</span><span class="m">The median makes the register look healthy; the share that misses is what stops the work.</span></li>
+      <li><span class="f">3,800 review-days lost across twelve months.</span><span class="m">That is the size of the delay piling up on the programme.</span></li>
+      <li><span class="f">MEP: 167 of 600 documents (28%), but 175 of 325 reviews late (53.8%) and 1,528 days, 40% of all of it. Its median is 15 days against a 14-day allowance.</span><span class="m">The delay is concentrated in one discipline, not in the consultant as a whole.</span></li>
+      <li><span class="f">Fire is 46.2% late, architecture 36.7%, structural 29.3%, civil only 18%.</span><span class="m">MEP and fire together are 62% of the late days.</span></li>
+      <li><span class="f">301 documents (50.2%) closed on their first revision, and 68 (11.3%) needed four or more and carry 1,023 days, 26.9% of the delay, at 15 late days each against 3.4 for a document that closed first time.</span><span class="m">The rework loop is what costs the time, not the first review.</span></li>
+      <li><span class="f">341 revisions were rejected, 29.9% of all revisions.</span><span class="m">A third of the paperwork goes round at least once more.</span></li>
+      <li><span class="f">40 of the 1,151 lines (3.5%) carried a revision that had already been replaced, across 40 of the 614 transmittals (6.5%). The worst rate is the steel subcontractor: 14 of 194, 7.2%.</span><span class="m">That is the failure a document controller exists to prevent.</span></li>
+      <li><span class="f">14 documents (2.3%) had a register revision that did not match the last revision in the log.</span><span class="m">Small, but each one is a document whose current copy nobody can name with confidence.</span></li>
+      <li><span class="f">531 of 614 transmittals (86.5%) came back acknowledged, 6.3 days on average, and 83 (13.5%) never did. The method barely matters: shared drive 87.1%, Aconex 87.9%, email 85.1%, printed copy 83.8%.</span><span class="m">Acknowledgement is a habit of the recipient, not a property of the system.</span></li>
+    </ol>
+    <h4>6. What it does not tell you</h4>
+    <ul>
+      <li>It is a simulated project: no client, no contract, no real data. These numbers describe the system I built, not a real job.</li>
+      <li>One review allowance per document type, with no multi-level review and no comment-level detail.</li>
+      <li>No costs and no financial impact, so the delay is measured in days and not in money.</li>
+      <li>Five reviewers, so nothing can be said about individuals.</li>
+      <li>The delay cannot be split between consultant and contractor without correspondence, which is not in the data.</li>
+      <li>The stale check uses the transmittal date, so a reissue on the same day is not counted as an error.</li>
+    </ul>
+    <h4>7. What I would do next</h4>
+    <ul>
+      <li>Put the review chase on MEP and fire: 62% of the late days and 38% of the documents.</li>
+      <li>Walk the 68 documents at four revisions or more as a named list; the fix is usually one unresolved comment.</li>
+      <li>Put the stale check on the transmittal itself: one column comparing the revision sent with the current one on the day.</li>
+      <li>Reconcile the register against the log weekly, rather than at handover.</li>
+    </ul>
+  </div>
+        </details>
+
+
+      </div>
+    </article>
+
   </section>
 
   <section class="wrap" id="read">
@@ -876,8 +1027,8 @@ r.setAttribute("data-lang",l);r.setAttribute("lang",l);r.setAttribute("dir",l===
       <span class="fine" data-en>Every number on this page comes from the code in this repository.</span>
     </div>
     <div class="fine">
-      <span data-ar>الداتا: Online Retail II من UCI (CC BY 4.0) · AdventureWorks OLTP من مايكروسوفت (MIT)</span>
-      <span data-en>Data: Online Retail II, UCI Machine Learning Repository (CC BY 4.0) · AdventureWorks OLTP, Microsoft (MIT)</span>
+      <span data-ar>الداتا: Online Retail II من UCI (CC BY 4.0) · AdventureWorks OLTP من مايكروسوفت (MIT) · المشروع 04 سجل محاكى مولّد بكود في الريبو</span>
+      <span data-en>Data: Online Retail II, UCI Machine Learning Repository (CC BY 4.0) · AdventureWorks OLTP, Microsoft (MIT) · project 04 is a simulated register generated by the code in this repository</span>
     </div>
   </div>
 </footer>
