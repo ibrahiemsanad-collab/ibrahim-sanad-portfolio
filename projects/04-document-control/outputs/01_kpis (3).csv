@@ -1,2 +1,0 @@
-documents,disciplines,revisions,revisions_per_document,transmittals,transmittal_lines,docs_per_transmittal,reviews_closed,reviews_open,late_review_pct,avg_days_late,late_days,rejected_pct,stale_lines,stale_line_pct,transmittals_with_stale,stale_transmittal_pct,register_drift,register_drift_pct,acknowledged_pct,avg_ack_days,first_transmittal,last_transmittal,docs_revised_more_than_once,docs_at_four_plus
-600,5,1140,1.9,614,1151,1.9,1125.0,15.0,38.6,8.8,3800.0,29.9,40.0,3.48,40,6.5,14.0,2.3,86.5,6.3,27 January 2025,30 January 2026,299,68
