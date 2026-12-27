@@ -1,0 +1,5 @@
+outputs/*_flat.csv
+data/raw/
+data/*.duckdb
+__pycache__/
+*.pyc
